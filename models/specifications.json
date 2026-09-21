@@ -1,0 +1,86 @@
+{
+  "design_status": "simulation design assumptions; final hardware selection pending",
+  "shared_dimensions": {
+    "hip_track_m": 0.6822,
+    "overall_width_m": 0.7462,
+    "chassis_length_m": 0.190,
+    "chassis_width_m": 0.656,
+    "wheel_diameter_m": 0.240,
+    "wheel_width_m": 0.064,
+    "leg_link_length_m": 0.1895,
+    "leg_tube_outer_diameter_m": 0.024
+  },
+  "shared_components": {
+    "chassis_battery_compute_pack": {
+      "mass_kg": 6.50
+    },
+    "joint_motor": {
+      "mass_kg": 1.20,
+      "peak_torque_nm": 40,
+      "continuous_torque_nm": 14,
+      "peak_power_w": 1200,
+      "outside_diameter_m": 0.120,
+      "thickness_m": 0.054,
+      "basis": "scaled engineering estimate from the smaller Upkie-class actuator envelope"
+    },
+    "wheel_hub_motor": {
+      "mass_kg": 4.00,
+      "peak_torque_nm": 45,
+      "continuous_torque_nm": 18,
+      "rated_power_w": 1500,
+      "voltage_v": 48,
+      "basis": "engineering estimate for the enlarged 20-30 kg vehicle"
+    },
+    "aluminum_link": {
+      "mass_kg": 0.22,
+      "material": "6061-T6 tube and rod ends"
+    }
+  },
+  "control": {
+    "estimated_mass_kg": 20.68,
+    "initial_trunk_origin_m": 0.408,
+    "mechanism": "rigid hip mount and serial two-link leg",
+    "actuated_joints": [
+      "left_hip",
+      "left_knee",
+      "left_wheel",
+      "right_hip",
+      "right_knee",
+      "right_wheel"
+    ]
+  },
+  "4-bar": {
+    "estimated_mass_kg": 27.58,
+    "initial_trunk_origin_m": 0.354,
+    "nominal_crossbar_length_m": 0.240,
+    "rough_strut_target_per_stage_m": 0.012,
+    "lower_link_flexure_stiffness_nm_per_rad": 600,
+    "lower_link_flexure_damping_nms_per_rad": 8,
+    "mechanism": "compliant x-z hip, diamond four-bar and two-stage telescopic strut",
+    "actuated_joints": [
+      "left_hip",
+      "left_strut",
+      "left_wheel",
+      "right_hip",
+      "right_strut",
+      "right_wheel"
+    ],
+    "passive_joints": [
+      "left_hip_slide_x",
+      "left_hip_slide_z",
+      "right_hip_slide_x",
+      "right_hip_slide_z",
+      "left_front_link_flex",
+      "left_rear_link_flex",
+      "right_front_link_flex",
+      "right_rear_link_flex",
+      "four-bar hinge joints"
+    ],
+    "hip_slide_travel_m": {
+      "x": 0.060,
+      "z": 0.080
+    },
+    "strut_stroke_m": 0.180,
+    "strut_peak_force_n": 1000
+  }
+}

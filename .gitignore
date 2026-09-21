@@ -2,5 +2,12 @@
 __pycache__/
 .pytest_cache/
 artifacts/
+.archive/
 *.py[cod]
 .DS_Store
+.chart-data-*/
+.codex-finalizer/
+presentation/.render_model/
+presentation/build/
+presentation/rendered*/
+presentation/tmp/
