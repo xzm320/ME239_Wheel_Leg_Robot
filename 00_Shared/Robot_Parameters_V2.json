@@ -1,0 +1,548 @@
+{
+ "parameters": {
+  "body_length": 0.38,
+  "body_width": 0.3,
+  "body_height": 0.12,
+  "wall": 0.002,
+  "base_spacing": 0.11,
+  "upper_length": 0.19,
+  "lower_length": 0.24,
+  "wheel_radius": 0.3,
+  "tire_width": 0.03,
+  "track": 0.45,
+  "qB_stand_deg": -135.0,
+  "qC_stand_deg": -45.0,
+  "d_flip": 0.095,
+  "d_hang": 0.13,
+  "vmax": 10.0
+ },
+ "units": "m, kg, N, s; deg for angles",
+ "decisions": {
+  "wheel_motor": "AK80-9 V3.0 KV100",
+  "simulation": "MuJoCo，完整 3D",
+  "tire": "实心橡胶胎",
+  "lid": "顶盖做承力面，贴橡胶垫",
+  "track": "碟形轮盘，轮距保持 450 mm（平轮盘 500 mm 会让 K2 支撑裕度降到 1.8 cm）",
+  "joint_limits": "按 joint_ranges_deg.model（实际用到的范围每边加 10°）",
+  "flip": "按轨迹一次推上去，约 1 s（见 A3_Mode_Switching/code/flip_strategy_compare.py）"
+ },
+ "motors": {
+  "AK10-9 V3.0 KV60": {
+   "role": "髋关节 ×4",
+   "rated": 18.0,
+   "peak": 53.0,
+   "rated_rpm": 235,
+   "noload_rpm": 320,
+   "rated_A": 10.7,
+   "peak_A": 31.9,
+   "gear": 9,
+   "rotor_inertia_gcm2": 1002,
+   "backdrive_Nm": 0.8,
+   "backlash_deg": 0.33,
+   "mass": 0.94,
+   "size_mm": "D98 x 61.7",
+   "source": "CubeMars 产品参数表（AK10-9 V3.0 KV60）、RobotShop 页面；2026-11 查",
+   "model": {
+    "armature_kgm2": 0.0081162,
+    "frictionloss_Nm": 0.8,
+    "damping_Nms_per_rad": 0.0,
+    "ctrl_limit_Nm": 53.0,
+    "continuous_limit_Nm": 18.0,
+    "speed_envelope": {
+     "tau_stall_equiv_Nm": 67.76470588235294,
+     "noload_rad_s": 33.510321638291124,
+     "formula": "tau_max(w) = min(peak, tau_stall_equiv*(1-|w|/noload_rad_s))"
+    }
+   }
+  },
+  "AK80-9 V3.0 KV100": {
+   "role": "轮子驱动 ×2",
+   "rated": 9.0,
+   "peak": 22.0,
+   "rated_rpm": 390,
+   "noload_rpm": 570,
+   "rated_A": 12.0,
+   "peak_A": 28.0,
+   "gear": 9,
+   "rotor_inertia_gcm2": 579,
+   "backdrive_Nm": 0.51,
+   "backlash_deg": 0.25,
+   "mass": 0.49,
+   "size_mm": "D98 x 38.5",
+   "source": "CubeMars 产品参数表；转子惯量 579 g·cm²、背隙 15′ 取自代理商页面（CubeMars 页面上 607 g·cm² 为旧版本）；2026-11 查",
+   "model": {
+    "armature_kgm2": 0.0046898999999999995,
+    "frictionloss_Nm": 0.51,
+    "damping_Nms_per_rad": 0.0,
+    "ctrl_limit_Nm": 22.0,
+    "continuous_limit_Nm": 9.0,
+    "speed_envelope": {
+     "tau_stall_equiv_Nm": 28.5,
+     "noload_rad_s": 59.69026041820607,
+     "formula": "tau_max(w) = min(peak, tau_stall_equiv*(1-|w|/noload_rad_s))"
+    }
+   }
+  }
+ },
+ "hub_options": {
+  "AK80-9 V3.0 KV100 (V2 推荐)": {
+   "rated": 9.0,
+   "peak": 22.0,
+   "rpm": 390,
+   "mass": 0.49,
+   "rotor_I_reflected": 0.0046898999999999995
+  },
+  "ZLLG40ASM100 V1.0 (V1 原选)": {
+   "rated": 2.0,
+   "peak": 6.0,
+   "rpm": 450,
+   "mass": 1.5,
+   "rotor_I_reflected": 0.001
+  }
+ },
+ "wheel_hub": "AK80-9 V3.0 KV100 (V2 推荐)",
+ "joint_motor": {
+  "name": "AK10-9 V3.0 KV60",
+  "rated": 18.0,
+  "peak": 53.0,
+  "rpm": 235,
+  "mass": 0.94
+ },
+ "tire": {
+  "type": "实心橡胶胎",
+  "width": 0.03,
+  "outer_radius": 0.3,
+  "friction_nominal": 0.8
+ },
+ "lid": {
+  "load_bearing": true,
+  "rubber_pad_thickness": 0.003,
+  "friction_nominal": 0.8
+ },
+ "resistance": {
+  "Crr": 0.015,
+  "CdA": 0.15,
+  "air_density": 1.225
+ },
+ "o_stack_mm": {
+  "body_wall": [
+   148.0,
+   150.0
+  ],
+  "BA": [
+   152.5,
+   167.5
+  ],
+  "CD": [
+   172.5,
+   187.5
+  ],
+  "AO": [
+   172.5,
+   187.5
+  ],
+  "DO": [
+   192.5,
+   207.5
+  ],
+  "knee_pin_A": [
+   149.5,
+   190.5
+  ],
+  "knee_pin_D": [
+   169.5,
+   210.5
+  ],
+  "AK80_9": [
+   210.0,
+   248.5
+  ],
+  "AK80_9_radius": 49.0,
+  "output_flange_face": 248.5,
+  "wheel_center_dished": 225.0,
+  "wheel_center_flat": 250.0,
+  "note": "AK80-9 定子贴在 DO 外侧固接到 AO 的固定轴上，输出法兰朝外接轮盘。平轮盘直接贴在法兰上 -> 轮心距 500 mm；碟形轮盘向内偏 25 mm -> 保持 450 mm。连杆和膝关节离 O 点最远约 254 mm，轮辋内径约 288 mm，所以轮辋可以和连杆层轴向重叠。"
+ },
+ "sim": {
+  "timestep": 0.001,
+  "control_period": 0.002,
+  "integrator": "implicitfast",
+  "solver": "Newton",
+  "iterations": 50,
+  "wheel_geom": "cylinder",
+  "condim": 3,
+  "friction": {
+   "tire_ground": 0.8,
+   "lid_pad_stair": 0.8,
+   "metal_contact": 0.3,
+   "robustness_range": [
+    0.4,
+    0.9
+   ]
+  },
+  "contact_solref": [
+   0.02,
+   1.0
+  ],
+  "contact_solimp": [
+   0.9,
+   0.95,
+   0.001
+  ],
+  "loop_closure": "equality/connect 把 AO、DO 在 O 点连起来",
+  "loop_solref": [
+   0.004,
+   1.0
+  ],
+  "rolling_friction_optional": 0.0045,
+  "imu_noise_std": {
+   "gyro_rad_s": 0.005,
+   "accel_m_s2": 0.05
+  },
+  "note": "solref 0.02 时静止下沉约 g*0.02² ≈ 4 mm，接近实心胎的变形量；闭链约束取更硬的 0.004（须 ≥ 2×timestep）。"
+ },
+ "mass_budget_kg": {
+  "body_incl_4_joint_motors": 8.18,
+  "upper_link_each": 0.1292,
+  "lower_link_each": 0.128,
+  "wheel_external_each": 2.713105781274965,
+  "wheel_external_parts": {
+   "tire": 0.7826086956521738,
+   "disc_2mm_Al": 1.3478883899706169,
+   "rim": 0.4826086956521739,
+   "adapter": 0.1
+  },
+  "pendulum_part": 9.2088,
+  "total_by_hub": {
+   "AK80-9 V3.0 KV100 (V2 推荐)": 15.61501156254993,
+   "ZLLG40ASM100 V1.0 (V1 原选)": 17.63501156254993
+  }
+ },
+ "wheel_external_parts": {
+  "tire": {
+   "mass": 0.7826086956521738,
+   "r_in": 0.2965,
+   "r_out": 0.2965
+  },
+  "disc_2mm_Al": {
+   "mass": 1.3478883899706169,
+   "r_in": 0.054,
+   "r_out": 0.287
+  },
+  "rim": {
+   "mass": 0.4826086956521739,
+   "r_in": 0.288,
+   "r_out": 0.293
+  },
+  "adapter": {
+   "mass": 0.1,
+   "r_in": 0.055,
+   "r_out": 0.08
+  }
+ },
+ "wheel_spin_inertia_kgm2": {
+  "AK80-9 V3.0 KV100 (V2 推荐)": 0.17216985675627852,
+  "ZLLG40ASM100 V1.0 (V1 原选)": 0.16847995675627853
+ },
+ "poses": {
+  "standing_inverted": {
+   "O_body": [
+    2.4685870022808725e-17,
+    -0.2818171263016295
+   ],
+   "hip_height": 0.5818171263016294,
+   "cond": 1.284019452457673,
+   "pend_com_from_axle": 0.2664779971317848,
+   "joint_tau": [
+    6.568124940077682,
+    -6.568124940095272
+   ],
+   "stroke_cond": {
+    "-0.06": 1.1561470602583046,
+    "-0.03": 1.0636623008780743,
+    "+0.03": 1.541251620525528,
+    "+0.06": 1.8568723398670608
+   },
+   "com_height": 0.45715278660904507,
+   "rollover_lat_acc": 4.828254501897262
+  },
+  "compact_flip": {
+   "O_body": [
+    0.0,
+    -0.095
+   ],
+   "qB_deg": -163.0251698947008,
+   "qC_deg": -16.974830105299212,
+   "cond": 5.988542241024175,
+   "pend_com_from_axle": 0.08926047052207572,
+   "joint_tau_gravity_sideways": [
+    -1.8142551946852996,
+    -1.814255194720318
+   ],
+   "joint_tau_max_during_slow_flip": 11.202279804788345
+  },
+  "hanging": {
+   "O_body": [
+    0.0,
+    -0.13
+   ],
+   "body_upside_down": true,
+   "qB_deg": -158.7505071963052,
+   "qC_deg": -21.249492803694825,
+   "cond": 3.7960157835666495,
+   "ground_clearance": 0.10999999999999999,
+   "pend_com_from_axle": 0.12253947987241728,
+   "joint_tau": [
+    -9.40423652160009,
+    9.404236521914495
+   ],
+   "joint_tau_if_O_at_minus_170mm": [
+    -8.507661954054985,
+    8.507661954098795
+   ],
+   "com_height": 0.22773354296096068,
+   "rollover_lat_acc": 9.692248104085303
+  }
+ },
+ "wip": {
+  "note": "两轮合计；摆 = 机身 + 四根杆；d、Ip 由质量分布算出（机身按均质盒），等 CAD 质量属性替换",
+  "r": 0.3,
+  "m_p": 9.2088,
+  "m_w": 6.406211562549929,
+  "I_w": 0.34433971351255704,
+  "poses": {
+   "stand": {
+    "d": 0.2664779971317848,
+    "Ip": 0.14689871030677032,
+    "natural_rate_per_s": 7.001553376772103,
+    "natural_rate_fixed_axle_per_s": 5.482758718726787
+   },
+   "compact": {
+    "d": 0.08926047052207572,
+    "Ip": 0.1334212292353069,
+    "natural_rate_per_s": 6.846267504087173,
+    "natural_rate_fixed_axle_per_s": 6.24451976136718
+   },
+   "hang": {
+    "d": 0.12253947987241728,
+    "Ip": 0.13496547122890862,
+    "natural_rate_per_s": 7.299773272520484,
+    "natural_rate_fixed_axle_per_s": 6.365003301020604
+   }
+  }
+ },
+ "flip_envelope": {
+  "max_radius_about_axle": 0.2599992399654969,
+  "wheel_radius": 0.3,
+  "clearance": 0.04000076003450309
+ },
+ "stairs": [
+  {
+   "riser": 0.15,
+   "tread": 0.3,
+   "nose_contact_ahead_of_axle": 0.2598076211353316,
+   "wheel_room_on_tread": 0.040192378864668366,
+   "phases": {
+    "K1a 斜向抬起机身": {
+     "reachable": true,
+     "max_cond": 4.160164633660735,
+     "max_hub_moment_Nm": 10.407627256631008,
+     "min_link_stair_clearance": 0.048493476843229535,
+     "min_AO_CD_gap": 0.06651030274297906,
+     "min_front_gap_to_riser": 0.009807621135331623
+    },
+    "K1b 机身前送": {
+     "reachable": true,
+     "max_cond": 3.361363618537782,
+     "max_hub_moment_Nm": 23.37934772525269,
+     "min_link_stair_clearance": 0.024149887323500614,
+     "min_AO_CD_gap": 0.06778588932908014
+    },
+    "K1c 放下机身": {
+     "reachable": true,
+     "max_cond": 4.347925958029914,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.014146455133174751,
+     "min_AO_CD_gap": 0.07169248763443012
+    },
+    "K2/K3 轮子翻过边沿": {
+     "reachable": true,
+     "max_cond": 4.347925958029915,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.014146455133174751,
+     "min_AO_CD_gap": 0.07169248763443012
+    },
+    "K2/K3 轮子落在上一级": {
+     "reachable": true,
+     "max_cond": 1.5680779888381153,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.0475,
+     "min_AO_CD_gap": 0.19347606593629368
+    },
+    "K4 收成吊挂": {
+     "reachable": true,
+     "max_cond": 3.7960157835666495,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.0475,
+     "min_AO_CD_gap": 0.11615594213493105
+    }
+   }
+  },
+  {
+   "riser": 0.17,
+   "tread": 0.28,
+   "nose_contact_ahead_of_axle": 0.27037011669191546,
+   "wheel_room_on_tread": 0.009629883308084564,
+   "phases": {
+    "K1a 斜向抬起机身": {
+     "reachable": true,
+     "max_cond": 4.384609242242245,
+     "max_hub_moment_Nm": 10.51439305315085,
+     "min_link_stair_clearance": 0.047783404040003405,
+     "min_AO_CD_gap": 0.052236357490930106,
+     "min_front_gap_to_riser": 0.020370116691915463
+    },
+    "K1b 机身前送": {
+     "reachable": true,
+     "max_cond": 2.898668936714303,
+     "max_hub_moment_Nm": 22.894763478157117,
+     "min_link_stair_clearance": 0.028262283058136866,
+     "min_AO_CD_gap": 0.05338955913357079
+    },
+    "K1c 放下机身": {
+     "reachable": true,
+     "max_cond": 2.3632505932276247,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.01854752662951045,
+     "min_AO_CD_gap": 0.08060684643465571
+    },
+    "K2/K3 轮子翻过边沿": {
+     "reachable": true,
+     "max_cond": 2.3632505932276238,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.01854752662951045,
+     "min_AO_CD_gap": 0.08270629512057809
+    },
+    "K2/K3 轮子落在上一级": {
+     "reachable": true,
+     "max_cond": 1.5362482398275092,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.0475,
+     "min_AO_CD_gap": 0.1954209872628006
+    },
+    "K4 收成吊挂": {
+     "reachable": true,
+     "max_cond": 3.7960157835666495,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.0475,
+     "min_AO_CD_gap": 0.11615594213493105
+    }
+   }
+  },
+  {
+   "riser": 0.18,
+   "tread": 0.26,
+   "nose_contact_ahead_of_axle": 0.2749545416973504,
+   "wheel_room_on_tread": -0.014954541697350388,
+   "phases": {
+    "K1a 斜向抬起机身": {
+     "reachable": true,
+     "max_cond": 4.518199238538328,
+     "max_hub_moment_Nm": 10.580525927080776,
+     "min_link_stair_clearance": 0.04844082685095423,
+     "min_AO_CD_gap": 0.04548531504456018,
+     "min_front_gap_to_riser": 0.024954541697350396
+    },
+    "K1b 机身前送": {
+     "reachable": true,
+     "max_cond": 3.037235853551884,
+     "max_hub_moment_Nm": 23.731784807492087,
+     "min_link_stair_clearance": 0.03635755712625903,
+     "min_AO_CD_gap": 0.04679158083190408
+    },
+    "K1c 放下机身": {
+     "reachable": true,
+     "max_cond": 1.7239076340441448,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.027083553648274885,
+     "min_AO_CD_gap": 0.09021380523813544
+    },
+    "K2/K3 轮子翻过边沿": {
+     "reachable": true,
+     "max_cond": 1.7239076340441448,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.027083553648274885,
+     "min_AO_CD_gap": 0.09360328936930318
+    },
+    "K2/K3 轮子落在上一级": {
+     "reachable": true,
+     "max_cond": 1.5675343419383971,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.03682957417678641,
+     "min_AO_CD_gap": 0.19542571463362693
+    },
+    "K4 收成吊挂": {
+     "reachable": true,
+     "max_cond": 3.7960157835666495,
+     "max_hub_moment_Nm": 0.0,
+     "min_link_stair_clearance": 0.03682957417678641,
+     "min_AO_CD_gap": 0.11615594213493105
+    }
+   }
+  }
+ ],
+ "hub_moment_limits": {
+  "AK80-9 V3.0 KV100 (V2 推荐)": {
+   "max_com_offset_rated": 0.19925097573202816,
+   "max_com_offset_peak": 0.48705794067829106,
+   "rpm_at_vmax": 318.3098861837907,
+   "cruise_torque_vmax": 1.7227873427143832,
+   "swing_gravity_torque_total": 8.063641663457608
+  },
+  "ZLLG40ASM100 V1.0 (V1 原选)": {
+   "max_com_offset_rated": 0.044277994607117364,
+   "max_com_offset_peak": 0.13283398382135211,
+   "rpm_at_vmax": 318.3098861837907,
+   "cruise_torque_vmax": 1.7673737927143833,
+   "swing_gravity_torque_total": 8.063641663457608
+  }
+ },
+ "joint_ranges_deg": {
+  "used": {
+   "qB": [
+    -163.0251698947008,
+    -22.60058948922525
+   ],
+   "qC": [
+    -57.52948083024399,
+    91.10850978445728
+   ]
+  },
+  "margin": 10.0,
+  "model": {
+   "qB": [
+    -173.0251698947008,
+    -12.60058948922525
+   ],
+   "qC": [
+    -67.52948083024398,
+    101.10850978445728
+   ]
+  },
+  "note": "used = 所有动作实际用到的范围；model = 写进 MuJoCo 和机械限位的范围（每边加余量）"
+ },
+ "swing": {
+  "energy_to_invert_J": 16.127283326915215,
+  "hanging_small_swing_Hz": {
+   "wheels_free": 1.1617949997717363,
+   "wheels_locked": 1.0130217381536601,
+   "note": "轮子自由滚动 / 锁死两种情况；2026-11-28 前写的 1.42 Hz 是单摆近似，不对"
+  },
+  "stand_open_loop_divergence_per_s": 7.001553376772103,
+  "energy_swing_bottom": {
+   "omega_rad_s": 12.48903952273436,
+   "joint_tau_est_Nm": 26.743378200012852,
+   "note": "高速荡上去时，最低点的重力 + 离心力全部沿机身竖直方向，正是收腿姿态杠杆最差的方向"
+  }
+ }
+}
