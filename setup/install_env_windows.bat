@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 REM ===================================================================
 REM  ME239 V2 project: Python environment for Windows
-REM  Python 3.12 venv + CadQuery + NumPy / SciPy / Matplotlib
+REM  Python 3.12 venv + CadQuery + NumPy / SciPy / Matplotlib + MuJoCo
 REM  The venv lives in %USERPROFILE%\venvs\me239 (outside the project
 REM  folder, so hundreds of MB of packages are not synced to teammates).
 REM  After installing, it runs build_robot_v2.py for the three poses.
@@ -35,10 +35,10 @@ if not exist "%VENV%\Scripts\python.exe" (
   exit /b 1
 )
 
-echo [3/4] Downloading and installing CadQuery, NumPy, SciPy, Matplotlib from PyPI.
+echo [3/4] Downloading and installing CadQuery, NumPy, SciPy, Matplotlib, MuJoCo from PyPI.
 echo       This can take several minutes; the window stays quiet while pip works.
 "%VENV%\Scripts\python.exe" -m pip install --upgrade pip >> "%LOG%" 2>&1
-"%VENV%\Scripts\python.exe" -m pip install cadquery numpy scipy matplotlib >> "%LOG%" 2>&1
+"%VENV%\Scripts\python.exe" -m pip install cadquery numpy scipy matplotlib mujoco imageio imageio-ffmpeg >> "%LOG%" 2>&1
 "%VENV%\Scripts\python.exe" -c "import cadquery, numpy, scipy, matplotlib; print('CadQuery', cadquery.__version__, '| NumPy', numpy.__version__)" >> "%LOG%" 2>&1
 if errorlevel 1 (
   echo Install failed. See install_log.txt

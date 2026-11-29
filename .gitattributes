@@ -1,3 +1,4 @@
 *.bat text eol=crlf
 *.step binary
 *.png binary
+*.bin binary

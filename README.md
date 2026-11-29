@@ -20,6 +20,11 @@ V2_DualMode/
 ├── 00_Shared/                    全组共用，改之前先在群里说
 │   ├── Robot_Parameters_V2.json  唯一的参数来源，不要手改
 │   ├── geometry_check_v2.py      所有输入参数写在这里，运行后生成上面的 JSON
+│   ├── v2sim.py                  仿真入口：各部分只通过它使用 MuJoCo 模型（5.6 节）
+│   ├── model/
+│   │   ├── build_mjcf.py         读 JSON，生成 MuJoCo 模型 v2_<地形>.xml（起伏路面的高度在 bumps.bin）
+│   │   ├── verify_model.py       对照解析值检查模型，结果写到 model/verify/
+│   │   └── v2_*.xml、bumps.bin   生成的模型文件，不要手改
 │   └── CAD/
 │       ├── build_robot_v2.py     CadQuery 整机模型脚本
 │       └── generated/            三个姿态的 STEP 文件（stand / compact / hang），可直接用 CAD 软件打开
@@ -27,7 +32,7 @@ V2_DualMode/
 ├── A2_Balance_and_Suspension/    倒立平衡与主动吸振
 ├── A3_Mode_Switching/            倒立 ↔ 吊挂切换
 ├── A4_Stair_Climbing/            三点支撑爬台阶
-├── setup/                        Windows 环境安装、重新生成 CAD
+├── setup/                        Windows 环境安装、重新生成 CAD、检查 MuJoCo 模型
 └── _archive/                     旧文件和这次整理移出来的文件，不再使用
 ```
 
@@ -292,8 +297,9 @@ $$\begin{bmatrix}a & m_pd\cos\theta\\ m_pd\cos\theta & J\end{bmatrix}\begin{bmat
 - **世界坐标**：X 向前，Y 向左，Z 向上。平面模型只用 X–Z 平面。
 - **机身坐标**：原点在 BC 中点（机身几何中心），x 向前，z 向上。
 - **关节角 q_B、q_C**：B→A、C→D 相对机身 +x 轴的角度，从 −Y 方向看，逆时针为正。
-- **机身俯仰角** θ_b。
-- **轮子转角** γ：轮子相对 AO 的转角，也就是轮子驱动电机转过的角度。车轮绝对角 α_w = θ_b + φ_AO + γ。
+- **机身俯仰角** θ_b：和 q 同一个方向（绕 −Y），机头抬起为正；吊挂时约为 π。
+- **轮子转角** γ：轮子相对 AO 的转角，也就是轮子驱动电机转过的角度。**绕 +Y 为正，也就是向前滚为正**；轮子力矩为正时车向前加速。车轮对地的绝对转角 α_w = γ − θ_b − φ_AO（φ_AO 是 AO 在机身坐标里的角度，和 q 同向），不打滑时轮轴位移 x = r·α_w。
+- **偏航角** ψ：绕世界 +Z，从上往下看逆时针为正。τ_R > τ_L 时 ψ 增大（向左转）。
 
 ### 5.3 简化模型的状态和输入（A2、A3 共用）
 
@@ -302,6 +308,7 @@ $$\begin{bmatrix}a & m_pd\cos\theta\\ m_pd\cos\theta & J\end{bmatrix}\begin{bmat
 - LQR 写成 τ = −K·s，所以 K 的各分量是负数。
 - 跟踪写成 τ = τ_ff − K·(s − s_ref)。
 - 吊挂附近用 θ̃ = wrap(θ − π)，wrap 把角度折回 (−π, π]。
+- `sim.wip_state(obs)` 直接算出 s，只用真机能测到的量（IMU 姿态和角速度、关节编码器、轮子编码器）。
 
 ### 5.4 关节范围（写进 MuJoCo 的 `range` 和机械限位）
 
@@ -322,20 +329,53 @@ $$\begin{bmatrix}a & m_pd\cos\theta\\ m_pd\cos\theta & J\end{bmatrix}\begin{bmat
 - IMU 噪声（标准差）：陀螺 0.005 rad/s，加速度计 0.05 m/s²。
 - 电机：执行器用 `motor`，`ctrlrange` = ±峰值；转速包络由 `v2sim.py` 每步裁剪，因为 MuJoCo 本身不支持随转速变化的上限。
 
-### 5.6 MuJoCo 模型和 `v2sim.py`（草案，A1 定稿）
+### 5.6 MuJoCo 模型和 `v2sim.py`
 
-- 模型文件放在 `00_Shared/model/`：`v2_robot_rigidleg.xml`（刚性等效腿版，O 点二维位置由执行器直接给定）和 `v2_robot.xml`（闭链版）。
-- 执行器命名：`hip_L_B`、`hip_L_C`、`hip_R_B`、`hip_R_C`、`wheel_L`、`wheel_R`。
-- 传感器：机身 IMU（姿态四元数、角速度、加速度）；各关节的角度和角速度；两个轮子的转角和角速度。
-- 地面：平地、随机起伏路面、两组台阶（170/280、150/300）。
-- 各组只通过 `00_Shared/v2sim.py` 使用模型，需要新接口找 A1 加：
+**模型**（`00_Shared/model/`，由 `build_mjcf.py` 读 JSON 生成，不要手改 XML）
+
+- 闭链五连杆：机身自由浮动；每侧 BA、CD 由关节电机驱动，AO、DO 在 O 点用 `equality/connect` 连起来；轮子装在 AO 的 O 点上，轮子驱动力矩作用在 AO 和轮子之间。质量、惯量、电机参数都来自 JSON，和 `geometry_check_v2.py` 是同一套数。
+- 4 种地形，每种一个文件：`v2_flat.xml`（平地）；`v2_bumps.xml`（随机起伏路面，峰值 ±5 cm，波长 0.4–3 m，x 从 −2 m 到 18 m，起点前 0.8 m 是平地）；`v2_stairs_170_280.xml`、`v2_stairs_150_300.xml`（各 5 级，第一级踢面在 x = 1.0 m）。
+- 执行器：`hip_L_B`、`hip_L_C`、`hip_R_B`、`hip_R_C`、`wheel_L`、`wheel_R`。
+- 传感器：机身 IMU（姿态四元数、角速度、加速度）。关节和轮子的角度、角速度直接读关节状态。
+- 关键帧：`stand`、`compact`、`hang`。镜头：`iso`（斜前上方）、`side`（正侧面）、`front`（正前方）、`chase`（左后上方，看前方路面）。
+- 用 MuJoCo 自带的查看器直接看：`python -m mujoco.viewer --mjcf=00_Shared/model/v2_flat.xml`。
+
+**`v2sim.py`**：各部分只通过它使用模型。需要新接口找 A1 加，不要各自改模型。
 
 ```python
-sim = V2Sim(model='rigidleg', pose='stand', terrain='flat')   # terrain: flat / bumps / stairs_170_280 / stairs_150_300
-obs = sim.reset(seed=0)               # dict: t, body_pos, body_quat, body_vel, joint_q, joint_qd, wheel_q, wheel_qd, contacts
-obs = sim.step(tau_joint, tau_wheel)  # tau_joint: 4 个，顺序同执行器命名；tau_wheel: 2 个
-sim.record('A2_push_test.mp4')
+import sys; sys.path.insert(0, str(ROOT/'00_Shared'))      # ROOT = 项目根目录
+from v2sim import V2Sim
+
+sim = V2Sim(terrain='flat')                  # flat / bumps / stairs_170_280 / stairs_150_300
+obs = sim.reset(pose='stand', seed=0)        # stand / compact / hang；可选 x0、theta（初始倾角）、randomize=True
+obs = sim.step(tau_joint, tau_wheel)         # 前进 2 ms。tau_joint = [L_B, L_C, R_B, R_C]，tau_wheel = [L, R]
+s = sim.wip_state(obs)                       # [x, θ, ẋ, θ̇]
 ```
+
+| 功能 | 用法 |
+|---|---|
+| 观测量 | `obs` 是字典。真机能测到的：`imu_quat`、`imu_gyro`、`imu_acc`、`joint_q`、`joint_qd`、`wheel_q`、`wheel_qd`。仿真真值（只用于调试和画图）：`body_pos`、`body_quat`、`body_vel`、`contacts`（接触地形的部件和法向力） |
+| 电机限幅 | `step()` 自动按 4.2 节的电机模型限幅：峰值，加上电机做正功时随转速下降的上限 |
+| 姿态和角度 | `wip_state(obs)`、`body_pitch(quat)`、`body_yaw(quat)`、`leg_O(obs)`（两侧 O 点在机身坐标里的位置） |
+| 腿 | `pose_q('hang')` 或 `pose_q((x, z))` 求关节角目标；`hold_legs(obs, target)` 是简单的关节 PD，方便先把腿锁住 |
+| 鲁棒性 | `V2Sim(noise=True)` 给 IMU 加噪声；`reset(randomize=True)` 随机化轮胎摩擦（0.4–0.9）、整机质量（±10%）、台阶高度（每级 ±10 mm） |
+| 线性化 | `linearize()` 在当前状态做数值线性化（`mjd_transitionFD`），返回离散时间的 A、B |
+| 统计 | `stats()`：每个电机的峰值和 RMS 力矩，以及有没有超过额定 |
+| 对比试验 | `pin_axle(True)` 把轮轴钉在原地，轮子仍能自由转 |
+| 画面 | `snapshot('a.png', camera='iso')`；`start_recording(fps=30, camera='iso')` … `save_video('A2_push_test.mp4')`；`view(controller)` 打开交互窗口 |
+
+命令行快速查看：`python 00_Shared/v2sim.py --terrain stairs_170_280 --pose hang`（加 `--snapshot a.png` 只存图）。
+
+**模型验证结果**（2026-11-28，MuJoCo 4.0.1，`verify_model.py`，40 项全部通过）
+
+| 项目 | MuJoCo | 解析值 |
+|---|---|---|
+| 站姿 / 吊挂单关节静力矩 | 6.568 / 9.339 N·m | 6.568 / 9.404 N·m |
+| 吊挂摆动频率（轮子自由 / 轮轴固定） | 1.143 / 0.994 Hz | 1.162 / 1.013 Hz |
+| 不加控制的倒立，偏差发散速率（轮子自由 / 轮轴固定） | 6.78 / 5.41 /s | 7.00 / 5.48 /s |
+| O 点闭合误差 | < 1 µm | — |
+
+另外有两段演示（不算验收）：站姿 LQR 被推一下后恢复（最大倾角 2.6°）；站姿腿锁死以 1 m/s 开过起伏路面，机身竖直加速度 RMS 3.56 m/s²，可以作为 A2 主动悬挂的对比基准。视频在 `00_Shared/model/verify/`（不进 git，本地运行 `setup/run_mujoco_check.bat` 生成）。
 
 ### 5.7 各部分之间的代码接口（草案）
 
@@ -366,9 +406,8 @@ sim.record('A2_push_test.mp4')
 
 先定模型，再在模型上做控制。具体日期按截止日期排，建议每步一周左右。
 
-1. **A1 先交第一版模型**：刚性等效腿版 MuJoCo 模型和 `v2sim.py`。刚体、关节、执行器和传感器的命名，以及 `v2sim.py` 的接口，从这时起固定不再改；质量先用预算值，以后参数变了只改 JSON，其他人的代码不用动。A1 同时做运动学分析（奇异点、条件数、关节范围）。
-   这段时间里，A2、A3 读背景、按 `v2sim` 接口搭代码框架，可以按 4.4 节的方程自己写一个简化模型先试 LQR 和起摆；A4 做平面准静态的关键帧、支撑多边形和接触力 QP，这部分本来就不需要动力学模型。
-2. **A1 交闭链版模型**，完成静力和摆动频率的验证，并做动力学复核。A2、A3、A4 在完整模型上做各自的控制器。
+1. **A1 交 MuJoCo 模型和 `v2sim.py`（已完成，2026-11-28）。** 直接做了闭链版，静力、摆动频率、发散速率都已经和解析值对上（5.6 节）。刚体、关节、执行器和传感器的命名，以及 `v2sim.py` 的接口，从现在起固定不再改；质量先用预算值，以后参数变了只改 JSON，其他人的代码不用动。
+2. **各部分在完整模型上做控制器。** A2、A3、A4 直接用 `v2sim`；A4 的平面准静态关键帧、支撑多边形和接触力 QP 本来就不需要动力学模型，可以同时做。A1 做运动学分析（奇异点、条件数、关节范围）和动力学复核。
 3. **各部分达到自己的验收标准。** A1 用 CAD 质量属性替换预算值，协助各组调模型。
 4. **全组整合**（见 6.4 节）。
 
@@ -377,7 +416,7 @@ sim.record('A2_push_test.mp4')
 | 交接内容 | 提供方 → 使用方 | 到位之前怎么办 |
 |---|---|---|
 | 参数 JSON | A1 → 全组 | 已经有了 |
-| MuJoCo 模型和 `v2sim.py` | A1 → A2 / A3 / A4 | 读背景、搭框架；要试的用 4.4 节的简化方程 |
+| MuJoCo 模型和 `v2sim.py` | A1 → A2 / A3 / A4 | 已经有了 |
 | 倒立平衡控制器，以及各腿长下的 K、P | A2 → A3（起摆后要接住） | A3 先用简化方程自己算一个 LQR |
 | 吊挂行驶控制器 | A3 → A4（开到台阶前，即 K0） | A4 先用简单的 PD，或者直接把机器人摆在 K0 |
 | 爬台阶序列（输入台阶尺寸，输出关节和轮子指令） | A4 → 整合 | — |
@@ -410,6 +449,7 @@ sim.record('A2_push_test.mp4')
 - 干涉只查三个静止姿态（已通过），运动过程不再补查。
 - 电机按厂家参数建模，缺的项取常见估计值或理想化（4.2 节）。
 - 翻转按轨迹一次推上去，约 1 s（A3 要在完整模型上重新对比确认）。
+- MuJoCo 模型直接做闭链版，不做刚性等效腿版。
 
 **待定**
 
@@ -423,16 +463,19 @@ sim.record('A2_push_test.mp4')
 
 ## 8. 运行环境
 
-- Python 3.12 + NumPy、SciPy、Matplotlib + CadQuery。CadQuery 的 pip 包只支持 Python 3.9–3.12。
+- Python 3.12 + NumPy、SciPy、Matplotlib + CadQuery + MuJoCo（已验证 4.0.1）+ imageio（存 mp4）。CadQuery 的 pip 包只支持 Python 3.9–3.12。
 - **Windows 一键安装**：双击 `setup/install_env_windows.bat`。环境装在 `%USERPROFILE%\venvs\me239`，不放进项目文件夹；装完会自动生成三个姿态的 CAD。日志写在 `setup/install_log.txt`。
 - **重新生成 CAD**：双击 `setup/run_cad_check.bat`。STEP 文件和渲染图输出到 `00_Shared/CAD/generated/`，日志写在 `setup/cad_check_log.txt`。
-- **MuJoCo**：等 A1 的模型交付以后，在同一个环境里 `pip install mujoco`。
+- **生成并检查 MuJoCo 模型**：双击 `setup/run_mujoco_check.bat`。缺 MuJoCo 会自动装进 me239 环境；结果（报告、截图、视频）写到 `00_Shared/model/verify/`，日志写在 `setup/mujoco_check_log.txt`。改了参数 JSON 以后，`v2sim` 第一次加载时也会自动重新生成模型。
 
 命令行运行：
 
 ```
 cd 00_Shared && python geometry_check_v2.py                        # 打印核对表，重新生成 JSON
 cd 00_Shared/CAD && python build_robot_v2.py --out generated --pose stand   # 另有 compact / hang
+python 00_Shared/model/build_mjcf.py                               # 重新生成 MuJoCo 模型
+python 00_Shared/model/verify_model.py                             # 检查模型
+python 00_Shared/v2sim.py --terrain bumps --pose stand             # 打开查看窗口
 ```
 
 画图脚本的中文字体依次尝试 Noto Sans CJK SC、微软雅黑、黑体。
@@ -450,6 +493,7 @@ cd 00_Shared/CAD && python build_robot_v2.py --out generated --pose stand   # �
 | 2026-11-28 | 定下碟形轮盘、轮距 450 mm，CAD 换成真实 AK80-9；翻转改为按轨迹一次推上去（约 1 s） | |
 | 2026-11-28 | Windows 环境（Python 3.12 + CadQuery 2.8.0）装好；三个姿态的 CAD 都生成成功，无干涉 | |
 | 2026-11-28 | 文档合并成本文件和各部分 README；`geometry_check_v2.py` 和 CAD 移进 `00_Shared/`，环境脚本移到 `setup/`；已有的分析代码、出图脚本和简化模型代码移进 `_archive/`，由各部分重新搭建 | |
+| 2026-11-28 | 交付 MuJoCo 闭链模型（4 种地形）和 `v2sim.py`，验证 40 项通过。轮子转角改为向前滚为正（5.2 节）；起伏路面峰值定为 ±5 cm | |
 
 **资料来源**
 
