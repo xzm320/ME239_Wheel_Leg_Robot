@@ -1,0 +1,6 @@
+mujoco>=3.3,<5
+numpy>=2.1
+scipy>=1.14
+matplotlib>=3.9
+imageio>=2.36
+imageio-ffmpeg>=0.6

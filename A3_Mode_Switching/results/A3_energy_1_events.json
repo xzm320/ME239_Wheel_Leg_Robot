@@ -1,0 +1,17 @@
+[
+  {
+    "t": 0.4260000000000003,
+    "source": "swing",
+    "target": "catch"
+  },
+  {
+    "t": 2.4279999999998436,
+    "source": "catch",
+    "target": "extend"
+  },
+  {
+    "t": 3.929999999999678,
+    "source": "extend",
+    "target": "upright"
+  }
+]

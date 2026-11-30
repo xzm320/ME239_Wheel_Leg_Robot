@@ -1,0 +1,20 @@
+{
+  "trajectory": {
+    "trials": 100,
+    "stabilized": 100,
+    "accepted": 100,
+    "acceptance_rate": 1.0,
+    "max_hip_Nm": 18.0,
+    "max_travel_m": 0.8895422309746299,
+    "max_capture_s": 1.0000000000000007
+  },
+  "energy": {
+    "trials": 100,
+    "stabilized": 100,
+    "accepted": 100,
+    "acceptance_rate": 1.0,
+    "max_hip_Nm": 15.024503382563632,
+    "max_travel_m": 0.5641238037856433,
+    "max_capture_s": 0.43800000000000033
+  }
+}
