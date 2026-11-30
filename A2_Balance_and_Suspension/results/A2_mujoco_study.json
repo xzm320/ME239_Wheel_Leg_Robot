@@ -1,0 +1,238 @@
+{
+  "flat_push": {
+    "max_pitch_after_push_deg": 2.5825859731304592,
+    "final_pitch_deg": 1.0531055978969774,
+    "motor_stats": {
+      "hip_L_B": {
+        "peak": 8.957880182101258,
+        "rms": 6.602452442438457,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "hip_L_C": {
+        "peak": 8.86425151472357,
+        "rms": 6.583094452067539,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "hip_R_B": {
+        "peak": 8.95788018210126,
+        "rms": 6.602452442438467,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "hip_R_C": {
+        "peak": 8.86425151472357,
+        "rms": 6.58309445206752,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "wheel_L": {
+        "peak": 2.5320943617503513,
+        "rms": 0.584626168934521,
+        "rated": 9.0,
+        "rms_ok": true
+      },
+      "wheel_R": {
+        "peak": 2.5320943617503513,
+        "rms": 0.584626168934521,
+        "rated": 9.0,
+        "rms_ok": true
+      }
+    }
+  },
+  "bumps_locked": {
+    "velocity_target_seconds": 0.0,
+    "duration_s": 13.99999999999768,
+    "distance_m": 12.302114319557871,
+    "max_pitch_deg": 9.287346569065221,
+    "max_stroke_m": 0.016100436088422654,
+    "cruise_speed_error_rms_m_s": 0.20363450321940357,
+    "cruise_mean_abs_pitch_deg": 2.5870167300302094,
+    "vertical_accel_rms_m_s2": 2.6544939702115777,
+    "motor_stats": {
+      "hip_L_B": {
+        "peak": 27.868550206879412,
+        "rms": 10.775249391068693,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "hip_L_C": {
+        "peak": 25.481168341502904,
+        "rms": 10.42074390849524,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "hip_R_B": {
+        "peak": 26.7497634463773,
+        "rms": 10.577140824376796,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "hip_R_C": {
+        "peak": 26.336113827676296,
+        "rms": 10.234063918527553,
+        "rated": 18.0,
+        "rms_ok": true
+      },
+      "wheel_L": {
+        "peak": 5.123351584931348,
+        "rms": 1.4187037239718647,
+        "rated": 9.0,
+        "rms_ok": true
+      },
+      "wheel_R": {
+        "peak": 2.0752968679421864,
+        "rms": 1.198415895305571,
+        "rated": 9.0,
+        "rms_ok": true
+      }
+    }
+  },
+  "bumps_velocity_target": {
+    "0.01": {
+      "velocity_target_seconds": 0.01,
+      "duration_s": 13.99999999999768,
+      "distance_m": 12.405889561471994,
+      "max_pitch_deg": 9.378514578538931,
+      "max_stroke_m": 0.015545246382334454,
+      "cruise_speed_error_rms_m_s": 0.2248297471147288,
+      "cruise_mean_abs_pitch_deg": 2.1762649483487078,
+      "vertical_accel_rms_m_s2": 1.812728064852185,
+      "motor_stats": {
+        "hip_L_B": {
+          "peak": 26.64392900057575,
+          "rms": 10.198704132369599,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_L_C": {
+          "peak": 26.325352285143428,
+          "rms": 9.973789016888487,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_R_B": {
+          "peak": 26.410911360428063,
+          "rms": 10.082948463201182,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_R_C": {
+          "peak": 23.377694820560098,
+          "rms": 9.702142280944365,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "wheel_L": {
+          "peak": 5.220291064173954,
+          "rms": 1.4591499841119633,
+          "rated": 9.0,
+          "rms_ok": true
+        },
+        "wheel_R": {
+          "peak": 2.1934301261732965,
+          "rms": 1.122327531124371,
+          "rated": 9.0,
+          "rms_ok": true
+        }
+      }
+    },
+    "0.02": {
+      "velocity_target_seconds": 0.02,
+      "duration_s": 13.99999999999768,
+      "distance_m": 12.400398731171164,
+      "max_pitch_deg": 8.847983840521774,
+      "max_stroke_m": 0.016118688161274264,
+      "cruise_speed_error_rms_m_s": 0.2014059089350517,
+      "cruise_mean_abs_pitch_deg": 2.304941251820198,
+      "vertical_accel_rms_m_s2": 1.5923079090879388,
+      "motor_stats": {
+        "hip_L_B": {
+          "peak": 26.21657115140058,
+          "rms": 10.408309453942989,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_L_C": {
+          "peak": 25.19617437119736,
+          "rms": 10.124764255188872,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_R_B": {
+          "peak": 25.610170957638932,
+          "rms": 10.214849112648528,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_R_C": {
+          "peak": 23.456291071280706,
+          "rms": 9.85185563849007,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "wheel_L": {
+          "peak": 3.7596385637958107,
+          "rms": 1.3631004725734412,
+          "rated": 9.0,
+          "rms_ok": true
+        },
+        "wheel_R": {
+          "peak": 2.556377205377852,
+          "rms": 1.1357831620170733,
+          "rated": 9.0,
+          "rms_ok": true
+        }
+      }
+    },
+    "0.05": {
+      "velocity_target_seconds": 0.05,
+      "duration_s": 13.99999999999768,
+      "distance_m": 12.289671852007581,
+      "max_pitch_deg": 8.380106869203942,
+      "max_stroke_m": 0.020743248334664954,
+      "cruise_speed_error_rms_m_s": 0.18768147888415454,
+      "cruise_mean_abs_pitch_deg": 2.654449466359732,
+      "vertical_accel_rms_m_s2": 1.1798144080492292,
+      "motor_stats": {
+        "hip_L_B": {
+          "peak": 25.908451360661594,
+          "rms": 10.86550836446294,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_L_C": {
+          "peak": 24.649612682827247,
+          "rms": 10.480031841029861,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_R_B": {
+          "peak": 26.44451746230079,
+          "rms": 10.697040180098796,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "hip_R_C": {
+          "peak": 24.77744025372988,
+          "rms": 10.349097636896321,
+          "rated": 18.0,
+          "rms_ok": true
+        },
+        "wheel_L": {
+          "peak": 5.3573331740455075,
+          "rms": 1.4043837790470879,
+          "rated": 9.0,
+          "rms_ok": true
+        },
+        "wheel_R": {
+          "peak": 2.5800699976863415,
+          "rms": 1.2441950077986401,
+          "rated": 9.0,
+          "rms_ok": true
+        }
+      }
+    }
+  }
+}
