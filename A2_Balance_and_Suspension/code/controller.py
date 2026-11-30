@@ -76,6 +76,7 @@ class VerticalVelocityEstimator:
         self.time_constant_s = time_constant_s
         self.t_prev = None
         self.v_z = 0.0
+        self.acc_z = 0.0
 
     def update(self, obs):
         t = float(obs["t"])
@@ -86,5 +87,6 @@ class VerticalVelocityEstimator:
         acc = np.asarray(obs["imu_acc"], float)
         cross = 2 * np.cross(q[1:], acc)
         world_acc_z = (acc + q[0] * cross + np.cross(q[1:], cross))[2] - 9.81
+        self.acc_z = float(world_acc_z)
         self.v_z = math.exp(-dt / self.time_constant_s) * (self.v_z + dt * world_acc_z)
         return self.v_z

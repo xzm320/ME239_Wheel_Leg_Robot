@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from controller import BalanceController, CascadePID, VerticalVelocityEstimator
-from leg_controller import LegController
+from leg_controller import LegController, stroke_guard_force
 
 
 class FakeSim:
@@ -73,6 +73,12 @@ class ControllerTests(unittest.TestCase):
         left, right = ctrl.targets(obs, 0.0)
         assert left > right
         assert np.isfinite(ctrl.step(obs)).all()
+
+    def test_stroke_guard_only_resists_outward_motion_near_limit(self):
+        assert stroke_guard_force(0.02, 0.5) == 0.0
+        assert stroke_guard_force(0.055, 0.2) < 0.0
+        assert stroke_guard_force(-0.055, -0.2) > 0.0
+        assert stroke_guard_force(0.055, -0.2) < 0.0
 
 
 if __name__ == "__main__":

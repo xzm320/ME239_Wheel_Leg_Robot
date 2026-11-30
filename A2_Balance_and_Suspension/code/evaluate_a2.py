@@ -50,7 +50,15 @@ def set_road(sim, seed=None, single_side=False):
 def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_ns=0.0,
              rolling_start=False, decel_at=None, noise=False, randomize=False,
              roll_control=True, record=False, seed=0, max_acc=0.35, road_seed=None,
-             single_side=False, velocity_gain_s=0.05, wheel_mode="lqr", damping_ratio=0.7):
+             single_side=False, velocity_gain_s=0.05, wheel_mode="lqr", damping_ratio=0.7,
+             rough_speed_cap=None, stroke_guard=False):
+    requested_speed = speed
+    if terrain == "bumps" and rough_speed_cap is not None:
+        if rough_speed_cap <= 0:
+            raise ValueError("rough_speed_cap must be positive")
+        speed = min(speed, rough_speed_cap)
+        if rolling_start and speed < requested_speed:
+            duration = max(duration, 18.0 / speed)  # cover the same x=-1 to x=17 m road span
     sim = V2Sim(terrain=terrain, noise=noise)
     obs = sim.reset(pose="stand", x0=-1.0 if rolling_start else 0.0,
                     theta=math.radians(2) if push_ns else 0.0, seed=seed, randomize=randomize)
@@ -64,7 +72,7 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
     wheel = BalanceController(sim)
     cascade = CascadePID(sim) if wheel_mode == "pid" else None
     legs = LegController(sim, mode=mode, roll_control=roll_control, velocity_gain_s=velocity_gain_s,
-                         damping_ratio=damping_ratio)
+                         damping_ratio=damping_ratio, stroke_guard=stroke_guard)
     x_ref = float(sim.wip_state(obs)[0])
     v_ref = speed if rolling_start else 0.0
     trace = {key: [] for key in ("time_s", "x_m", "speed_ref_m_s", "speed_m_s", "pitch_deg",
@@ -122,6 +130,9 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
     vibration = table["accel_z_m_s2"][on_road]
     speed_error = table["speed_m_s"][cruise] - table["speed_ref_m_s"][cruise]
     summary = dict(name=name, terrain=terrain, mode=mode, wheel_mode=wheel_mode, speed_target_m_s=speed,
+                   speed_requested_m_s=requested_speed, rough_speed_cap_m_s=rough_speed_cap,
+                   stroke_guard=stroke_guard,
+                   skyhook_activation_time_s=legs.activation_time_s,
                    completed=bool(obs["t"] >= duration - sim.dt_ctrl - 1e-6), duration_s=float(obs["t"]),
                    distance_m=float(sim.wip_state(obs)[0]),
                    max_abs_pitch_deg=float(np.max(np.abs(table["pitch_deg"]))),
@@ -133,7 +144,7 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
                    motor_stats=sim.stats(), seed=seed, noise=noise, randomize=randomize,
                    road_seed=road_seed, single_side=single_side,
                    velocity_gain_s=velocity_gain_s if mode == "velocity_target" else None,
-                   damping_ratio=damping_ratio if mode in ("impedance", "skyhook") else None)
+                   damping_ratio=damping_ratio if mode in ("impedance", "skyhook", "adaptive_skyhook") else None)
     if writer is not None:
         writer.close()
         summary["video"] = video.relative_to(A2).as_posix()
@@ -149,6 +160,7 @@ CASES = {
     "bumps1_target": dict(terrain="bumps", speed=1.0, duration=14.0, rolling_start=True, mode="velocity_target"),
     "bumps1_impedance": dict(terrain="bumps", speed=1.0, duration=14.0, rolling_start=True, mode="impedance"),
     "bumps1_skyhook": dict(terrain="bumps", speed=1.0, duration=14.0, rolling_start=True, mode="skyhook"),
+    "bumps1_adaptive": dict(terrain="bumps", speed=1.0, duration=14.0, rolling_start=True, mode="adaptive_skyhook"),
     "bumps3_locked": dict(terrain="bumps", speed=3.0, duration=6.0, rolling_start=True),
     "bumps3_target": dict(terrain="bumps", speed=3.0, duration=6.0, rolling_start=True, mode="velocity_target"),
     "bumps3_skyhook": dict(terrain="bumps", speed=3.0, duration=6.0, rolling_start=True, mode="skyhook"),
@@ -183,6 +195,8 @@ def main():
     parser.add_argument("--leg-gain", type=float, default=0.05)
     parser.add_argument("--no-roll", action="store_true")
     parser.add_argument("--damping-ratio", type=float, default=0.7)
+    parser.add_argument("--rough-speed-cap", type=float)
+    parser.add_argument("--stroke-guard", action="store_true")
     args = parser.parse_args()
     label = f"{args.case}_road{args.road_seed}" if args.road_seed is not None else args.case
     if args.leg_gain != 0.05:
@@ -191,6 +205,10 @@ def main():
         label += "_no_roll"
     if args.damping_ratio != 0.7:
         label += f"_zeta{args.damping_ratio:g}"
+    if args.rough_speed_cap is not None:
+        label += f"_cap{args.rough_speed_cap:g}"
+    if args.stroke_guard:
+        label += "_guard"
     if args.seed:
         label += f"_seed{args.seed}"
     if args.noise:
@@ -201,7 +219,8 @@ def main():
                       noise=args.noise, randomize=args.randomize, seed=args.seed,
                       road_seed=args.road_seed, single_side=args.case.startswith("single_side"),
                       velocity_gain_s=args.leg_gain, roll_control=not args.no_roll,
-                      damping_ratio=args.damping_ratio)
+                      damping_ratio=args.damping_ratio, rough_speed_cap=args.rough_speed_cap,
+                      stroke_guard=args.stroke_guard)
     path = A2 / "results" / f"A2_{label}.json"
     path.write_text(format_result(result), encoding="utf-8")
     print(json.dumps(result["summary"], indent=2))

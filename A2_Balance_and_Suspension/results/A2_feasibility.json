@@ -1,0 +1,24 @@
+{
+  "assumptions": {
+    "road_amplitude_m": 0.04,
+    "ks_N_m": 726.0,
+    "skyhook_damping_Ns_m": 80.94366574352807,
+    "tire_stiffness_proxy_N_m": [
+      10000,
+      19000,
+      30000
+    ],
+    "tire_damping_formula": "2*sqrt(kt*(ms+mu))",
+    "model": "linear quarter-car, stand-pose Jacobian; excludes pitch, impact, tire lift and joint inertia"
+  },
+  "wheel_motoring_limit_Nm_per_wheel": {
+    "1": 22.0,
+    "3": 22.0,
+    "5": 20.542252845405233,
+    "7": 17.359153983567328,
+    "10": 12.584505690810465
+  },
+  "wheel_accel_feedforward_Nm_per_wheel_at_0p35_m_s2": 1.020652939916196,
+  "deceleration_distance_10_to_5_m_at_0p35_m_s2": 107.14285714285715,
+  "grid_csv": "A2_feasibility_grid.csv"
+}

@@ -53,10 +53,31 @@ def main():
         assert active["max_stroke_m"] < 0.06
         motor_ok(active)
     assert not trial("bumps10_skyhook")["summary"]["completed"]
+    assert not trial("bumps10_skyhook_guard")["summary"]["completed"]
+    managed = trial("bumps10_skyhook_cap5_guard")["summary"]
+    assert managed["completed"] and managed["speed_requested_m_s"] == 10
+    assert managed["speed_target_m_s"] == 5 and managed["distance_m"] >= 17
+    assert managed["max_stroke_m"] < 0.06 and managed["cruise_speed_error_rms_m_s"] < 0.2
+    motor_ok(managed)
+    randomized = trial("bumps10_skyhook_cap5_guard_seed3_noise_randomized")["summary"]
+    assert randomized["completed"] and randomized["distance_m"] >= 17
+    assert randomized["max_stroke_m"] < 0.06 and randomized["cruise_speed_error_rms_m_s"] < 0.2
+    motor_ok(randomized)
     weak_locked = trial("bumps1_locked_road1")["summary"]["road_vertical_accel_rms_m_s2"]
     weak_active = trial("bumps1_skyhook_road1")["summary"]["road_vertical_accel_rms_m_s2"]
     assert weak_active > 0.5 * weak_locked
-    print("A2 saved-result checks passed; 10 m/s rough road and weak road seed 1 remain failed acceptance cases")
+    rows = json.loads((OUT / "A2_random_road_comparison.json").read_text(encoding="utf-8"))
+    assert len(rows) == 24
+    for seed in (0, 2, 3, 5, 6):
+        row = next(r for r in rows if r["road_seed"] == seed and r["mode"] == "adaptive")
+        assert row["passes_50pct"]
+    weak = next(r for r in rows if r["road_seed"] == 1 and r["mode"] == "adaptive")
+    assert weak["skyhook_activation_time_s"] is None
+    assert abs(weak["vertical_rms_m_s2"] - weak_locked) < 1e-9
+    envelope = json.loads((OUT / "A2_feasibility.json").read_text(encoding="utf-8"))
+    assert envelope["wheel_motoring_limit_Nm_per_wheel"]["10"] < envelope["wheel_motoring_limit_Nm_per_wheel"]["5"]
+    assert envelope["deceleration_distance_10_to_5_m_at_0p35_m_s2"] > 100
+    print("A2 saved-result checks passed; 10 m/s rough road and three weak road seeds remain below the 50% target")
 
 
 if __name__ == "__main__":
