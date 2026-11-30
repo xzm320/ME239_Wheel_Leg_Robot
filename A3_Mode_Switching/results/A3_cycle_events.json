@@ -1,0 +1,42 @@
+[
+  {
+    "t": 0.0,
+    "source": "upright",
+    "target": "retract"
+  },
+  {
+    "t": 1.5019999999999454,
+    "source": "retract",
+    "target": "lower"
+  },
+  {
+    "t": 2.5039999999998352,
+    "source": "lower",
+    "target": "hang"
+  },
+  {
+    "t": 9.000000000000451,
+    "source": "hang",
+    "target": "prepare_swing"
+  },
+  {
+    "t": 10.501999999999619,
+    "source": "prepare_swing",
+    "target": "swing"
+  },
+  {
+    "t": 11.503999999999063,
+    "source": "swing",
+    "target": "catch"
+  },
+  {
+    "t": 13.505999999997954,
+    "source": "catch",
+    "target": "extend"
+  },
+  {
+    "t": 15.007999999997121,
+    "source": "extend",
+    "target": "upright"
+  }
+]

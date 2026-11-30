@@ -1,0 +1,30 @@
+{
+  "trajectory": {
+    "trials": 100,
+    "passed": 100
+  },
+  "energy": {
+    "trials": 100,
+    "passed": 100
+  },
+  "lower": {
+    "video_duration_s": 7.05,
+    "fps": 20.0,
+    "last_frame_decoded": true
+  },
+  "drive": {
+    "video_duration_s": 18.0,
+    "fps": 20.0,
+    "last_frame_decoded": true
+  },
+  "swing": {
+    "video_duration_s": 7.05,
+    "fps": 20.0,
+    "last_frame_decoded": true
+  },
+  "cycle": {
+    "video_duration_s": 22.05,
+    "fps": 20.0,
+    "last_frame_decoded": true
+  }
+}
