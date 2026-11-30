@@ -381,7 +381,7 @@ s = sim.wip_state(obs)                       # [x, θ, ẋ, θ̇]
 
 | 提供方 | 接口 | 用途 |
 |---|---|---|
-| A2 | `balance_ctrl(obs, s_ref, leg_pose) -> tau_wheel_total`，加上 `gains.json`（各腿长下的 K 和 P） | A3 起摆后用它接住；整合时倒立行驶 |
+| A2 | `A2_Balance_and_Suspension/code/controller.py` 的 `BalanceController(sim).balance_ctrl(obs, s_ref, leg_pose=None) -> tau_wheel_total`，加上 `A2_Balance_and_Suspension/gains.json`（5 个腿长下的四状态离散 K 和 P） | A3 起摆后先用它接住；腿长动态切换仍需整合验证 |
 | A3 | `hang_drive_ctrl(obs, v_ref) -> tau_wheel_total` | A4 用它开到台阶前（K0） |
 | A3 | `ModeSwitcher.step(obs, command) -> (tau_joint, tau_wheel, mode)` | 整合时切换模式 |
 | A4 | `StairSequence(riser, tread).step(obs) -> (tau_joint, tau_wheel, done)` | 整合时爬台阶 |
@@ -417,7 +417,7 @@ s = sim.wip_state(obs)                       # [x, θ, ẋ, θ̇]
 |---|---|---|
 | 参数 JSON | A1 → 全组 | 已经有了 |
 | MuJoCo 模型和 `v2sim.py` | A1 → A2 / A3 / A4 | 已经有了 |
-| 倒立平衡控制器，以及各腿长下的 K、P | A2 → A3（起摆后要接住） | A3 先用简化方程自己算一个 LQR |
+| 倒立平衡控制器，以及各腿长下的 K、P | A2 → A3（起摆后要接住） | A2 已提供四状态离散 `gains.json` 和控制器；A3 仍需验证起摆交接和腿长动态切换 |
 | 吊挂行驶控制器 | A3 → A4（开到台阶前，即 K0） | A4 先用简单的 PD，或者直接把机器人摆在 K0 |
 | 爬台阶序列（输入台阶尺寸，输出关节和轮子指令） | A4 → 整合 | — |
 

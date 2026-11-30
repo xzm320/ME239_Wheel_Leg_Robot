@@ -235,11 +235,72 @@ python A2_Balance_and_Suspension/code/plot_study.py
 
 `v_z` 取 `obs["body_vel"][2]`，这是仿真真值；该试验只是验证腿长目标反馈的吸振潜力，尚未实现由真机可测量量估计的天棚阻尼。巡航段 `t ≥ 5 s` 的速度误差 RMS 在固定站姿时为 `0.204 m/s`，`g = 0.05 s` 时为 `0.188 m/s`；后者平均俯仰绝对值为 `2.65°`。该参数下四个髋关节的最大 RMS 为 `10.87 N·m`（额定 `18 N·m`），最大瞬时峰值为 `26.44 N·m`；左右轮的最大 RMS 为 `1.40 N·m`（额定 `9 N·m`），最大峰值为 `5.36 N·m`。单独的平地 `3 N·s` 推扰试验最大俯仰为 `2.58°`。总 README 中 `3.56 m/s²` 是先前共享演示的记录，运行协议和本脚本不同，不能与本表直接相除。
 
+### 第二轮：可测状态控制器与全模型验证
+
+`code/controller.py` 提供 `BalanceController(sim).balance_ctrl(obs, s_ref, leg_pose=None, torque_ff=0)`；返回左右轮的**合力矩**，由调用方分给两轮。`leg_pose=None` 时从关节编码器测得的腿高插值 `gains.json` 中 5 个离散 LQR 节点。`gains.json` 的状态仍是 `[x, θ, ẋ, θ̇]`，`K/P` 从共享 JSON 参数与 `2 ms` 控制周期的四状态模型求得。5 个节点在 MuJoCo 中分别通过 `3 N·s` 推扰试验，峰值俯仰为 `2.58–4.52°`（`results/A2_gain_schedule_push.json`）。A3 可以先用此接口接住倒立姿态；跨腿长动态切换仍须整合测试。
+
+```python
+from controller import BalanceController  # 把 A2_Balance_and_Suspension/code 加入 Python 路径
+balance = BalanceController(sim)
+tau = balance.balance_ctrl(obs, [x_ref, theta_ref, v_ref, 0.0])
+obs = sim.step(tau_joint, [tau / 2, tau / 2])
+```
+
+`code/leg_controller.py` 只用 `imu_quat`、`imu_gyro`、`imu_acc` 和关节编码器反馈。它将 IMU 比力转到世界坐标、扣除重力，再以 `0.5 s` 时间常数积分估计机身竖直振动速度。腿长目标反馈、力控制阻抗、力控制天棚阻尼均使用这同一个估计；阻抗和天棚阻尼以 `m_s g` 做重力前馈，虚拟腿刚度 `726 N/m`、阻尼比 `0.7`。横滚补偿用左右腿高差，单侧颠簸时可单独关闭做消融对照。第一轮使用仿真真值 `body_vel` 的试验保留在上节，第二轮控制器**不读取**该字段。
+
+`code/linearize_full.py` 调用 `V2Sim.linearize()`（内部为 `mujoco.mjd_transitionFD`），保存 5 个腿高下完整模型 `32 × 32` 状态矩阵、`32 × 6` 输入矩阵及其探索性 `K/P` 到 `results/A2_full_model_linearization.json`。线性化点来自各姿态运行 10 s 后的状态；部分节点仍有缓慢漂移，完整模型含接近单位圆的边缘模态。因此这组全状态 `K/P` **仅用于模型诊断**，不是 A3 的四状态控制器增益，也未作为全状态控制器在 MuJoCo 闭环验收。
+
+平地加减速使用平滑起步、最大 `0.35 m/s²`；5 m/s 试验还减速到零。下表的速度误差和俯仰取达到目标速度后的巡航段；俯仰峰值包含加速过程。
+
+| 平地控制与目标 | 完成 | 巡航速度误差 RMS (m/s) | 巡航平均绝对俯仰 | 全程最大俯仰 |
+|---|---|---:|---:|---:|
+| LQR，5 m/s | 是 | 0.022 | 0.61° | 11.28° |
+| 串级 PI–PD，5 m/s | 是 | 0.076 | 0.40° | 11.20° |
+| LQR，10 m/s | 是 | 0.022 | 0.32° | 11.28° |
+
+串级 PI–PD 在减速至零后的最后 2 s 速度 RMS 为 `0.190 m/s`；LQR 在停车后有缓慢往返漂移，最后 2 s 为 `0.355 m/s`。`10 N·s` 平地推扰（`100 N × 0.1 s`）未跌倒，最大俯仰 `8.04°`。图中保留 LQR 停车漂移，便于后续改进：
+
+![平地速度跟踪与俯仰](results/A2_speed_tracking.png)
+
+起伏路使用相同轮子控制器，行驶前给机身与轮子一致的目标初速度；路面加速度为 IMU 转到世界坐标后扣除重力，并在轮轴 `x = 2–16 m` 去均值求 RMS。路面速度误差和俯仰也在同一区间统计；轨迹与姿态峰值每 `10 ms` 采样一次，电机统计按每个 `2 ms` 控制步记录。表中只有完成整段试验的数值才计算改善率。
+
+| 目标速度 | 固定腿 RMS | IMU 腿长反馈 RMS | 天棚阻尼 RMS | 天棚阻尼改善 |
+|---:|---:|---:|---:|---:|
+| 1 m/s | 3.226 | 0.439 | 0.329 | 89.8% |
+| 3 m/s | 6.371 | 2.242 | 1.058 | 83.4% |
+| 5 m/s | 11.256 | 4.296 | 1.298 | 88.5% |
+| 10 m/s | 15.508 | 跌倒 | 跌倒 | 未通过 |
+
+单位均为 `m/s²`。5 m/s 天棚阻尼的路面速度误差 RMS 为 `0.048 m/s`、平均绝对俯仰 `3.04°`、最大腿高偏移 `50 mm`；最大髋关节 RMS/峰值分别为 `7.12/12.51 N·m`，低于 `18/53 N·m` 的连续/峰值限值。10 m/s 主动控制在起伏路面失稳，部分轨迹出现轮电机或髋关节峰值限幅，不能用跌倒前的 RMS 冒充验收结果。
+
+![竖直振动随速度变化](results/A2_vibration_vs_speed.png)
+
+另换 3 条随机起伏路面，1 m/s 腿长目标反馈相对固定腿的改善分别为 `89.0%`、`6.1%`、`93.5%`；天棚阻尼分别为 `90.6%`、`13.6%`、`94.0%`。第二条固定腿本身振动仅 `0.260 m/s²`，两种主动控制均未达到 50% 目标。启用 IMU 噪声、质量与摩擦随机化（`seed=3`）时，固定腿、腿长反馈和天棚阻尼分别为 `1.804/0.472/0.378 m/s²`，后两者改善 `73.8%/79.0%`。单侧 `5 cm` 颠簸时，最大横滚为固定腿 `6.32°`、腿长反馈但关闭横滚补偿 `6.30°`、开启横滚补偿 `5.18°`。
+
+![单侧颠簸横滚对比](results/A2_single_side_roll.png)
+
+复现命令（仓库根目录；需 `numpy scipy mujoco matplotlib imageio imageio-ffmpeg`）：
+
+```powershell
+python A2_Balance_and_Suspension/code/test_controller.py
+python A2_Balance_and_Suspension/code/make_gains.py
+python A2_Balance_and_Suspension/code/verify_schedule.py
+python A2_Balance_and_Suspension/code/linearize_full.py
+python A2_Balance_and_Suspension/code/evaluate_a2.py push10 --record
+python A2_Balance_and_Suspension/code/evaluate_a2.py speed5_pid --record
+python A2_Balance_and_Suspension/code/evaluate_a2.py bumps1_locked --record
+python A2_Balance_and_Suspension/code/evaluate_a2.py bumps1_skyhook --record
+python A2_Balance_and_Suspension/code/evaluate_a2.py single_side_target --record
+python A2_Balance_and_Suspension/code/plot_validation.py
+python A2_Balance_and_Suspension/code/verify_results.py
+```
+
+视频：[10 N·s 抗推](results/A2_push10.mp4)、[5 m/s 加减速](results/A2_speed5_pid.mp4)、起伏路[固定腿](results/A2_bumps1_locked.mp4)与[天棚阻尼](results/A2_bumps1_skyhook.mp4)、[单侧颠簸](results/A2_single_side_target.mp4)。其余速度和随机路面试验由 `code/evaluate_a2.py` 的同名 case 与 `--road-seed` 复现，全部数值与时间序列在 `results/A2_*.json`。
+
 ## 后续工作
 
-- **简化模型与首轮 MuJoCo 对照已经有可运行脚本和 JSON**：目前 MuJoCo 只验证站姿 `3 N·s` 抗推与 `1 m/s` 起伏路；上面的 55.6% 降低属于这一条确定性路面的单次试验。
-- **继续做全模型控制与验收**：将速度跟踪扩展到 5 m/s、再试 10 m/s；实现可测状态的腿部阻抗、天棚阻尼及横滚控制，并测试随机和单侧颠簸、不同种子、腿行程和电机峰值。全模型线性化可用 `sim.linearize()`，但需固定腿姿或把腿部状态纳入控制器。现有指标图只有 `1 m/s` 的单一路面首轮对比，验收所需的随速度变化曲线和视频仍待生成。
-- **给 A3 的正式交接仍待全模型结果**：提供可运行的平衡控制器，以及对应状态定义下的 `K/P` 数据；本节简化模型数值只供核对，不能直接作为全模型接住条件。
+- **A3 接口**：`BalanceController(sim).balance_ctrl(...)` 与四状态离散 `gains.json` 可用于先接住倒立姿态；各节点的平地小推扰已验证。A3 整合时还须验证起摆交接瞬间、腿长变化和状态估计。
+- **未通过的验收项**：10 m/s 起伏路主动控制跌倒；三条追加随机路面中有一条未达到 50% 振动改善；LQR 减速至零后存在慢速漂移。这些需要继续调轮腿耦合控制、限幅和速度回路，不能写成已达标。
 
 ## 交付
 
