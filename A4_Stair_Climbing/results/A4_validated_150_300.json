@@ -1,0 +1,166 @@
+{
+  "terrain": "150_300",
+  "three_steps": true,
+  "final_heights": [
+    0.4498118153798519,
+    0.44981180682151584
+  ],
+  "failure": null,
+  "duration": 140.00200000352405,
+  "actuator_peaks": [
+    10.23186876059566,
+    8.500272576750344,
+    10.220084509475571,
+    8.500272576750344,
+    14.752628955459341,
+    14.752628955459341
+  ],
+  "minimum_projected_margin_m": -0.06624240161513595,
+  "airborne_control_steps": 0,
+  "qp_feasible": 3496,
+  "qp_samples": 3501,
+  "pauses": [
+    {
+      "level": 1,
+      "start": 38.00000000013794,
+      "end": 43.00000000030392,
+      "position_range_m": [
+        6.84608174554846e-05,
+        1.2563162560610963e-08,
+        1.8428373072865156e-05
+      ]
+    },
+    {
+      "level": 2,
+      "start": 83.00200000163184,
+      "end": 88.00200000179782,
+      "position_range_m": [
+        6.826301351559039e-05,
+        3.9448826379129276e-08,
+        1.8380452418864657e-05
+      ]
+    },
+    {
+      "level": 3,
+      "start": 128.0020000031257,
+      "end": 133.00200000329167,
+      "position_range_m": [
+        6.827595618830173e-05,
+        2.1901531734036528e-09,
+        1.837685568628622e-05
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "t": 14.997999999978385,
+      "level": 1,
+      "phase": 15,
+      "wait": 0.0
+    },
+    {
+      "t": 22.999999999959737,
+      "level": 1,
+      "phase": 23,
+      "wait": 0.0
+    },
+    {
+      "t": 31.999999999938762,
+      "level": 1,
+      "phase": 32,
+      "wait": 0.0
+    },
+    {
+      "t": 37.00000000010474,
+      "level": 1,
+      "phase": 37,
+      "wait": 0.0
+    },
+    {
+      "t": 44.99800000037025,
+      "level": 1,
+      "phase": 40,
+      "wait": 0.0
+    },
+    {
+      "t": 59.998000000868196,
+      "level": 2,
+      "phase": 15,
+      "wait": 0.0
+    },
+    {
+      "t": 67.99800000113376,
+      "level": 2,
+      "phase": 23,
+      "wait": 0.0
+    },
+    {
+      "t": 76.99800000143253,
+      "level": 2,
+      "phase": 32,
+      "wait": 0.0
+    },
+    {
+      "t": 81.99800000159851,
+      "level": 2,
+      "phase": 37,
+      "wait": 0.0
+    },
+    {
+      "t": 90.00000000186415,
+      "level": 2,
+      "phase": 40,
+      "wait": 0.0
+    },
+    {
+      "t": 105.0000000023621,
+      "level": 3,
+      "phase": 15,
+      "wait": 0.0
+    },
+    {
+      "t": 113.00000000262767,
+      "level": 3,
+      "phase": 23,
+      "wait": 0.0
+    },
+    {
+      "t": 122.00000000292644,
+      "level": 3,
+      "phase": 32,
+      "wait": 0.0
+    },
+    {
+      "t": 127.00000000309242,
+      "level": 3,
+      "phase": 37,
+      "wait": 0.0
+    },
+    {
+      "t": 135.000000003358,
+      "level": 3,
+      "phase": 40,
+      "wait": 0.0
+    }
+  ],
+  "peak_pitch_deg": 0.8554215914838574,
+  "peak_roll_deg": 0.31328895121379263,
+  "peak_yaw_deg": 3.12103623490684,
+  "peak_angular_speed_rad_s": 0.35241796446052365,
+  "peak_contact_force_N": 107.30024240457182,
+  "physics_timestep_s": 0.0001,
+  "acceptance": {
+    "three_steps": true,
+    "always_inverted": true,
+    "continuous_effective_contact": true,
+    "actuator_limits": true,
+    "pause_on_each_level": true,
+    "projected_margin_20mm": false,
+    "static_feasible_at_all_audited_samples": false
+  },
+  "qp_friction_facets": 16,
+  "qp_failure_status_counts": {
+    "infeasible (independent LP confirmation)": 5
+  },
+  "qp_max_feasible_residual": 2.6901409189150627e-05
+}

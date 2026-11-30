@@ -1,0 +1,334 @@
+{
+  "README.md": {
+    "bytes": 34600,
+    "sha256": "aa71be3dd26298add0fdc23196bce1d8714f73075d49c272e3814e67aa19c2ac"
+  },
+  "LICENSE": {
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "A4_Stair_Climbing/README.md": {
+    "bytes": 5863,
+    "sha256": "22a9f04c61e527f2e2a0e501b136b873bb4c134ac444da3d4183a1e966d33e95"
+  },
+  "A4_Stair_Climbing/requirements.txt": {
+    "bytes": 133,
+    "sha256": "a23cc3854ac89cbc78908e9f36fd0a330324a6b91de08fd00e53e279af0af1e2"
+  },
+  "A4_Stair_Climbing/run_all.bat": {
+    "bytes": 1225,
+    "sha256": "3443fbd3f9b4229e99bcfd08462444dc04059d0257f5f6b2b762c8cb94f85893"
+  },
+  "A4_Stair_Climbing/code/planner.py": {
+    "bytes": 2083,
+    "sha256": "a4bc8e8517862ad1433b32372376212042c56351e0cea202e3a69282170e5ee7"
+  },
+  "A4_Stair_Climbing/code/stair_sequence.py": {
+    "bytes": 7250,
+    "sha256": "9d77642acc6064d5d93fb4757ad796af9c45a1672d5ca91d4e8c55924f43fb42"
+  },
+  "A4_Stair_Climbing/code/contact_qp.py": {
+    "bytes": 5545,
+    "sha256": "af88a7cd0b17f4a0d25da2a6009a7b50bb5c4d2a0c4ccfab1522fe75b91ab1d4"
+  },
+  "A4_Stair_Climbing/code/validate_stairs.py": {
+    "bytes": 5304,
+    "sha256": "e1fddc3e6e99eba97eda7af70e6970ce480c473ad0e821b67a57a0c29f4b5cd0"
+  },
+  "A4_Stair_Climbing/code/certify_contacts.py": {
+    "bytes": 2236,
+    "sha256": "f9ce8f228d738b3a5b5282709e60d9c4ceb4d60058961dbfc3f3841f32e54b7e"
+  },
+  "A4_Stair_Climbing/code/render_recording.py": {
+    "bytes": 2413,
+    "sha256": "308e44af9d71d5599d06de95b247a0888292900190a2bb119d5dcd5cbdd8b661"
+  },
+  "A4_Stair_Climbing/code/plot_validation.py": {
+    "bytes": 3066,
+    "sha256": "de5ca022a6d415a59b75ec4607366c9bda7cbe2defbb83815c9a155d2c6e7172"
+  },
+  "A4_Stair_Climbing/code/audit_recording.py": {
+    "bytes": 2453,
+    "sha256": "f0e3d12255477e951c8ff2d3acb83a7675bfcc556e195e74d8e0a22fc9f70ea3"
+  },
+  "A4_Stair_Climbing/code/export_keyframes.py": {
+    "bytes": 958,
+    "sha256": "6d2cf856f9a6edf91732a9bd8580c61d77fedfd7abf95ceb1f1ff476c2a85c02"
+  },
+  "A4_Stair_Climbing/code/check_k3_margin.py": {
+    "bytes": 1720,
+    "sha256": "12371af67f009de313d3368842956cae12ff195c756481e22c539b8151d6d676"
+  },
+  "A4_Stair_Climbing/code/compare_posture.py": {
+    "bytes": 2689,
+    "sha256": "43b07c69dcb20666a7fedbf76e1aa373e4a0f214866b0cb596ea5904f7f6f0e8"
+  },
+  "A4_Stair_Climbing/code/tune_posture.py": {
+    "bytes": 2608,
+    "sha256": "b532e1f5acc44156c63d371c380d1690ab7a29d2efc4def05a7eca869561ca66"
+  },
+  "A4_Stair_Climbing/code/test_contact_sequence.py": {
+    "bytes": 2504,
+    "sha256": "3ed27d7dff44c90439cdbadde37303feb01de338f2eda82caa3dd85606dff333"
+  },
+  "A4_Stair_Climbing/code/build_report.py": {
+    "bytes": 13047,
+    "sha256": "fd4e38a2d2c66bb75c374e3e45f333e939f0efe6d440c04a1d998429d63a0221"
+  },
+  "A4_Stair_Climbing/code/package_delivery.py": {
+    "bytes": 3054,
+    "sha256": "00c8575927cc5e27561b541dce102210ae4704398a816fdd583ff0302f84d98a"
+  },
+  "00_Shared/Robot_Parameters_V2.json": {
+    "bytes": 14468,
+    "sha256": "088b77d76fdbf58f9b969863820ec739d6a280c249245ab0b4e4059eec52525d"
+  },
+  "00_Shared/v2sim.py": {
+    "bytes": 22662,
+    "sha256": "919d9723db2f609cc317a6482aeefc52cb23048d00b63e0517e9a0bf7c6a04f3"
+  },
+  "00_Shared/geometry_check_v2.py": {
+    "bytes": 21391,
+    "sha256": "91aacbc4298539457ba0cb6c1ec18b7ba40a4c7f48aa28fc1e6912543b6e8c73"
+  },
+  "00_Shared/model/v2_bumps.xml": {
+    "bytes": 20060,
+    "sha256": "337fdff1282ab533483324e83d1282159ddd4858bca77d22ce203e31a258f270"
+  },
+  "00_Shared/model/v2_flat.xml": {
+    "bytes": 19861,
+    "sha256": "f91f5919fb786883198b3de59b6476f02b9aac6d8f3b003fb77b5a357f28b5d5"
+  },
+  "00_Shared/model/v2_stairs_150_300.xml": {
+    "bytes": 20428,
+    "sha256": "91786a6a60335d1a60e647c1e765a3ec31cefb5a62444186735521d1736e7fab"
+  },
+  "00_Shared/model/v2_stairs_170_280.xml": {
+    "bytes": 20430,
+    "sha256": "e57fdfc5ef3ab451d8ff56dbc9297d99e98f95902f29720a7e25a20c2e09a128"
+  },
+  "00_Shared/model/build_mjcf.py": {
+    "bytes": 19628,
+    "sha256": "1dee20fea66dfba0df01022da257fbdab68ea8a8e3f65e050cc01ddb8867b7f9"
+  },
+  "00_Shared/model/bumps.bin": {
+    "bytes": 604612,
+    "sha256": "22ce2239aec0fd9d8e84f569475ac4f66b97d3af0670f04b4a7097fb34d774e3"
+  },
+  "A4_Stair_Climbing/results/A4_validated_150_300.json": {
+    "bytes": 3512,
+    "sha256": "38b83fb7a7827ac619f95ccc015a717ddb03c339b7b32de577b8383248ff7630"
+  },
+  "A4_Stair_Climbing/results/A4_validated_170_280.json": {
+    "bytes": 3504,
+    "sha256": "2c62de39b090d045c74b739031a04bb086a8e791f5042ad9728ada7bd883d05e"
+  },
+  "A4_Stair_Climbing/results/A4_validated_150_300.npz": {
+    "bytes": 11861774,
+    "sha256": "410e4bb498901737d9446fb3a67fbcbb8da56b8e7d0f1f0e98b3f96d4f757b7e"
+  },
+  "A4_Stair_Climbing/results/A4_validated_170_280.npz": {
+    "bytes": 11987832,
+    "sha256": "9fdc4183bbee58c44edc22e7d1ae0d9670f71bb960d0ae5aa8a24605f288439c"
+  },
+  "A4_Stair_Climbing/results/A4_validated_150_300.mp4": {
+    "bytes": 25664307,
+    "sha256": "8df6b716bf4a5490f417846467cadda80f9d38e8dae0467b9af0c17b41225aa7"
+  },
+  "A4_Stair_Climbing/results/A4_validated_170_280.mp4": {
+    "bytes": 24964763,
+    "sha256": "fbcee20b9f31846550d71ea036de6f379a6539b6f40b515d12bc116e31e1d0b4"
+  },
+  "A4_Stair_Climbing/results/A4_validated_150_300_final.png": {
+    "bytes": 113464,
+    "sha256": "b7dd451d84e5b247712b40ced04dd2d62f02b74b2ab9c03d50a6619db4d79937"
+  },
+  "A4_Stair_Climbing/results/A4_validated_170_280_final.png": {
+    "bytes": 114048,
+    "sha256": "0ff0e2e984f1f55608992e2e37cf2baed48faab49a11a9849fa92ef51dbaa7a6"
+  },
+  "A4_Stair_Climbing/results/A4_qp_150_300.json": {
+    "bytes": 3871699,
+    "sha256": "957e64c41b6f4bf050edc456f87c5d8945a7f1dc15970d883c6ca363f9b757ab"
+  },
+  "A4_Stair_Climbing/results/A4_qp_170_280.json": {
+    "bytes": 3820593,
+    "sha256": "ca9542be9f7aee3c2aa551252b5f0f964f8dec9ca1ec76bc28b13b4a579dfe23"
+  },
+  "A4_Stair_Climbing/results/A4_validation_150_300.png": {
+    "bytes": 422953,
+    "sha256": "ecb056438179a0ba72e4728e1a01874982e8c3f2c683554f3f5daaeae43a612b"
+  },
+  "A4_Stair_Climbing/results/A4_validation_170_280.png": {
+    "bytes": 448129,
+    "sha256": "d18e726006d9f4fd9249254ad71ebcfc5653569c33f1a1022f70a35eae7f6438"
+  },
+  "A4_Stair_Climbing/results/A4_strategy_comparison.png": {
+    "bytes": 44353,
+    "sha256": "40100c611cef9bbe9ef6e6af90c8c51ba67779ddd7a8ebce9a4d8b551a824145"
+  },
+  "A4_Stair_Climbing/results/A4_explanation.md": {
+    "bytes": 8521,
+    "sha256": "b1852c54da1dd4c095ea2b3864ab6f981e6c4286332c0dedbf4d2473af4a2f0f"
+  },
+  "A4_Stair_Climbing/results/A4_quick_guide.txt": {
+    "bytes": 1709,
+    "sha256": "862894c487087eeb5ff8757a910579a5ea6f9fe1ca62913061638f779f03ddbe"
+  },
+  "A4_Stair_Climbing/results/A4_recording_audit.json": {
+    "bytes": 576,
+    "sha256": "03c1739a3dc1f5b4966533015981a952bbeeb7791cc0b160fb3d2bd33d9e3bdc"
+  },
+  "A4_Stair_Climbing/results/A4_keyframes.csv": {
+    "bytes": 2912,
+    "sha256": "f0ade530e4f6110412ccd0d947a64409bfd595e80ead9e9778bb6a19a95e75b6"
+  },
+  "A4_Stair_Climbing/results/A4_K3_geometry_bound.json": {
+    "bytes": 413,
+    "sha256": "5dd49239a51df9106fd5d0408903095c2e2dc755d8f75a34cb23b50d438e4bd5"
+  },
+  "A4_Stair_Climbing/results/A4_posture_comparison.json": {
+    "bytes": 803,
+    "sha256": "73fc736b7f7088db1bdd28a1681b777a147fc701d84c3aa1a78f19a1df3df092"
+  },
+  "A4_Stair_Climbing/results/A4_posture_comparison.png": {
+    "bytes": 248530,
+    "sha256": "b16b926756722aa98c057c03ec18ebf71d13a63d121f4590190d1e9134d90616"
+  },
+  "A4_Stair_Climbing/results/A4_posture_before_after.png": {
+    "bytes": 162144,
+    "sha256": "8907f586d91e6cecee739f832e64a26f8d5a50040885a591dfe94adc3bcee8e1"
+  },
+  "A4_Stair_Climbing/results/A4_posture_search.json": {
+    "bytes": 5605,
+    "sha256": "465459e5e4cd9ca827cc3d55770d1f3aaeea090205aed4bce6d661def8360378"
+  },
+  "A4_Stair_Climbing/results/A4_support_settling_search.json": {
+    "bytes": 5658,
+    "sha256": "5abc941c1a4b5f9757ecc2baeb797051139243cbecb6758a2921d68d319cf160"
+  },
+  "A4_Stair_Climbing/results/A4_posture_timestep_search.json": {
+    "bytes": 5671,
+    "sha256": "58cfdb70d0d3427eaac7d526705e0b21caac54ec305762551acc732bc237ee5d"
+  },
+  "A4_Stair_Climbing/results/A4_contact_timing_search.json": {
+    "bytes": 5665,
+    "sha256": "a1047badc189c647549efa50fc8be4f1c8b7ec7b249b8878169baa025252a5b7"
+  },
+  "A4_Stair_Climbing/results/A4_smooth_support_search.json": {
+    "bytes": 2883,
+    "sha256": "c515720bda3c15129d4c387910749b5cffee3976fac707039ed9a3f6ca3d8a36"
+  },
+  "A4_Stair_Climbing/results/A4_forward_bias_search.json": {
+    "bytes": 3031,
+    "sha256": "96e8d0f13bd79d502aaeed8336d58bf34899798f248b00db33034c394576d064"
+  },
+  "A4_Stair_Climbing/revision_before_posture/A4_validated_150_300.npz": {
+    "bytes": 9823353,
+    "sha256": "f3c5c8b5b82c2669ee641a497b0a02aabb9d24425059f0936d99ecea49d6a881"
+  },
+  "A4_Stair_Climbing/revision_before_posture/A4_validated_170_280.npz": {
+    "bytes": 9719166,
+    "sha256": "0beac0e50b505ba881a7d89f18ca94ab4c64086a9016f39754c4751e4e36aa88"
+  },
+  "A4_Stair_Climbing/results/A4_early_support_search.json": {
+    "bytes": 3404,
+    "sha256": "d581b5c90bb2bd0251a0a9d60be5d84c61c580b5598548ee317451a8786ef712"
+  },
+  "A4_Stair_Climbing/code/tune_roll.py": {
+    "bytes": 1771,
+    "sha256": "e56cca68899800c070f75c6d6a6edda22e2fef7f6830631cabc83a94c758d596"
+  },
+  "A4_Stair_Climbing/results/A4_roll_search.json": {
+    "bytes": 2247,
+    "sha256": "67d162e7bf818a39b1c58edc226d2fc3350df0c071c0de2c3861ee945c7bf780"
+  },
+  "A4_Stair_Climbing/results/A4_data_schema.json": {
+    "bytes": 1177,
+    "sha256": "ac16c9b92d5b6503bcbb7b3c1c997b6d3840c842381b9ece4501dc7173e98566"
+  },
+  "A4_Stair_Climbing/revision_before_posture/A4_validated_150_300.json": {
+    "bytes": 2982,
+    "sha256": "0b5a00f371c31d4566429f05ff0c2dad4f2c8ca0abe24d2ff527d35ff23a7f51"
+  },
+  "A4_Stair_Climbing/revision_before_posture/A4_validated_170_280.json": {
+    "bytes": 3035,
+    "sha256": "4123cef6b4e366529af94601b1fc6c4e5cabd359943daa61c561bb92b5e832ee"
+  },
+  "A4_Stair_Climbing/revision_before_posture/planner.py": {
+    "bytes": 1882,
+    "sha256": "ba59abbc19a56f8ee2c6f99137d22b37b75d635857dabc5143431db25bc57ff4"
+  },
+  "A4_Stair_Climbing/revision_before_posture/stair_sequence.py": {
+    "bytes": 4499,
+    "sha256": "4e0ea1c698e64f3d01d7b410e1f6336c8e19dc9d5dccc20bc54e92cb654fa5cc"
+  },
+  "A4_Stair_Climbing/revision_before_posture/validate_stairs.py": {
+    "bytes": 3828,
+    "sha256": "f3c98b654e22a7c446642b07af34387026d2db677a33402e63edce5a05de6be3"
+  },
+  "README/figures/C1_Stability.png": {
+    "bytes": 429470,
+    "sha256": "6502ab2375a2b8e08822118889dbd326e9eb06c5b28ad44c41906b0407a095ab"
+  },
+  "README/figures/C2_LQR_Tradeoff.png": {
+    "bytes": 146676,
+    "sha256": "f712e08e8f3422e56b679e32d69b27fc34b45b0bd8ff4042132bf4009a98aeef"
+  },
+  "README/figures/C3_Swing_Up_BangBang.png": {
+    "bytes": 278358,
+    "sha256": "3e06bb9e6ad05830480d60eb018f8114ab1d3bc7fb590dc3aaff46706570ca0d"
+  },
+  "README/figures/C4_Region_of_Attraction.png": {
+    "bytes": 128073,
+    "sha256": "9cc22afe8eb37734de4974da58bf6a061d33129221d1094f14923eb4d97d2486"
+  },
+  "README/figures/C5_Hybrid_State_Machine.png": {
+    "bytes": 150264,
+    "sha256": "ee952cad931e22b6cd814207f6b8c7e4793e7d40510f769dc6db1fbeacc1ed29"
+  },
+  "README/figures/C6_Support_Polygon.png": {
+    "bytes": 106099,
+    "sha256": "6384dc028928516775faae0eb49812d65e28233512b286c94bc52e68d6dd95f3"
+  },
+  "README/figures/C7_Friction_Cone_QP.png": {
+    "bytes": 123546,
+    "sha256": "aea800a530222ccc29972cdf8619ad6d7f185d8e09d7a540e4b6b3a8a532818d"
+  },
+  "README/figures/C8_Suspension_Transmissibility.png": {
+    "bytes": 115823,
+    "sha256": "90f7d3c1be6dbb826a30c90db2d97be2adc4a23a6136eff9ea91b321d5132c41"
+  },
+  "README/figures/CAD_compact.png": {
+    "bytes": 201986,
+    "sha256": "eac30cf41c88cce0dce3f7e3532c5d07567dafd37c59103f74d408feb8400fa6"
+  },
+  "README/figures/CAD_hang.png": {
+    "bytes": 215663,
+    "sha256": "fe4f9563ea1c0ee3efbc10521afbd535684fdb2a8755ea68085458e801ae10d2"
+  },
+  "README/figures/CAD_stand.png": {
+    "bytes": 209805,
+    "sha256": "4748a8726583a53a698bb59a8e7d34462c7a2a596e3bf6295e719940b8a88a80"
+  },
+  "README/figures/CAD_stand_open.png": {
+    "bytes": 240300,
+    "sha256": "b61d97a4cb99f6e1b5277745d094627f76ce834b60844a4606e7b354c483284d"
+  },
+  "README/figures/F1_V1_vs_V2.png": {
+    "bytes": 195051,
+    "sha256": "306c84530394d3619a25f78f60d6b0de338038d7bf21b87ceba27485bd99c8c0"
+  },
+  "README/figures/F2_Key_Poses.png": {
+    "bytes": 275742,
+    "sha256": "c5febe3e6cf82912336336c140a40625d91a91adee0a81f5065a178d1808148f"
+  },
+  "README/figures/F3_Stair_Keyframes.png": {
+    "bytes": 268313,
+    "sha256": "dbdb51290c4e5ef8dbb743ab0c6c64b3ca3c60003067d51d20546e05f1eb97ce"
+  },
+  "README/figures/F4_Hub_Torque_K1b.png": {
+    "bytes": 98355,
+    "sha256": "6ec2da2f563160a265772a46391d8e72c2274e9d30e894eb99ef2d98bd587d02"
+  }
+}

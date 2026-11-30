@@ -1,0 +1,10 @@
+{
+  "170_280": {
+    "max_forward_hip_x_from_nose_m": 0.09000000000000002,
+    "upper_wheel_x_from_nose_m": 0.009629883308084564,
+    "com_x_from_nose_m": -0.007431045429414307,
+    "required_margin_m": 0.02,
+    "shortfall_m": 0.027431045429414307,
+    "assumption": "horizontal inverted torso; lower-floor contact removed; remaining contact projections have x >= stair nose; zero front clearance"
+  }
+}

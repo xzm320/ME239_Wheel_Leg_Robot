@@ -1,0 +1,30 @@
+{
+  "150_300": {
+    "before": {
+      "pitch_peak_deg": 12.8335486954538,
+      "roll_peak_deg": 0.5092046794711854,
+      "pitch_rms_deg": 5.616428520950287,
+      "sampling_period_s": 0.04
+    },
+    "after": {
+      "pitch_peak_deg": 0.8274421341249799,
+      "roll_peak_deg": 0.3132818639361964,
+      "pitch_rms_deg": 0.3034627924592279,
+      "sampling_period_s": 0.04
+    }
+  },
+  "170_280": {
+    "before": {
+      "pitch_peak_deg": 12.833891728186874,
+      "roll_peak_deg": 0.6940734073578455,
+      "pitch_rms_deg": 5.6039904526896285,
+      "sampling_period_s": 0.04
+    },
+    "after": {
+      "pitch_peak_deg": 0.7378510880191766,
+      "roll_peak_deg": 0.4208507550889322,
+      "pitch_rms_deg": 0.273752417664595,
+      "sampling_period_s": 0.04
+    }
+  }
+}

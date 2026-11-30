@@ -1,0 +1,18 @@
+{
+  "150_300": {
+    "frames": 3501,
+    "body_inverted_at_every_recorded_frame": true,
+    "max_body_up_z": -0.9998957220561628,
+    "max_loop_closure_error_m": 0.0004711837861110781,
+    "max_contact_penetration_m": 0.000525478823703275,
+    "unintended_link_contacts": {}
+  },
+  "170_280": {
+    "frames": 3501,
+    "body_inverted_at_every_recorded_frame": true,
+    "max_body_up_z": -0.9999170805941474,
+    "max_loop_closure_error_m": 0.0004711777257003983,
+    "max_contact_penetration_m": 0.0008553764110645759,
+    "unintended_link_contacts": {}
+  }
+}
