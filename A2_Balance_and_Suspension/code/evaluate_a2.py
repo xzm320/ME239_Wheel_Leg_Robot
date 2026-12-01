@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 A2 = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "00_Shared"))
 from v2sim import V2Sim  # noqa: E402
-from controller import BalanceController, CascadePID  # noqa: E402
+from controller import BalanceController, CascadePID, heading_differential, split_wheels  # noqa: E402
 from leg_controller import LegController  # noqa: E402
 from wip_study import acceleration_reference, W  # noqa: E402
 
@@ -51,7 +51,7 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
              rolling_start=False, decel_at=None, noise=False, randomize=False,
              roll_control=True, record=False, seed=0, max_acc=0.35, road_seed=None,
              single_side=False, velocity_gain_s=0.05, wheel_mode="lqr", damping_ratio=0.7,
-             rough_speed_cap=None, stroke_guard=False):
+             rough_speed_cap=None, stroke_guard=False, heading_hold=True):
     requested_speed = speed
     if terrain == "bumps" and rough_speed_cap is not None:
         if rough_speed_cap <= 0:
@@ -76,7 +76,7 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
     x_ref = float(sim.wip_state(obs)[0])
     v_ref = speed if rolling_start else 0.0
     trace = {key: [] for key in ("time_s", "x_m", "speed_ref_m_s", "speed_m_s", "pitch_deg",
-                                 "roll_deg", "accel_z_m_s2", "stroke_m")}
+                                 "roll_deg", "accel_z_m_s2", "stroke_m", "yaw_deg", "lateral_m")}
     writer = None
     if record:
         import imageio.v2 as imageio
@@ -100,11 +100,10 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
         torque_ff, theta_ff = acceleration_reference(a_ref, W["poses"]["stand"]["d"])
         torque = (cascade.step(obs, v_ref, a_ref, sim.dt_ctrl) if cascade is not None
                   else wheel.balance_ctrl(obs, [x_ref, theta_ff, v_ref, 0.0], torque_ff=torque_ff))
-        yaw = sim.body_yaw(obs["imu_quat"])
-        steering = -(10 * yaw + 3 * obs["imu_gyro"][2])
+        steering = heading_differential(sim, obs) if heading_hold else 0.0
         sim.data.xfrc_applied[sim.torso, 0] = push_ns / 0.1 if push_ns and 2 <= t < 2.1 else 0.0
         joints = legs.step(obs)
-        obs = sim.step(joints, [torque / 2 - steering / 2, torque / 2 + steering / 2])
+        obs = sim.step(joints, split_wheels(torque, steering))
         if writer is not None and obs["t"] >= next_frame:
             writer.append_data(sim.render("chase" if terrain == "bumps" else "side", 640, 360))
             next_frame += 0.1
@@ -114,7 +113,8 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
         acc_z = (obs["imu_acc"] + q[0] * cross + np.cross(q[1:], cross))[2] - 9.81
         if index % 5 == 0:
             values = (t, s[0], v_ref, s[2], math.degrees(s[1]), math.degrees(roll), acc_z,
-                      float(np.max(np.abs(sim.leg_O(obs)[:, 1] - legs.stand_z))))
+                      float(np.max(np.abs(sim.leg_O(obs)[:, 1] - legs.stand_z))),
+                      math.degrees(sim.body_yaw(obs["imu_quat"])), float(obs["body_pos"][1]))
             for key, value in zip(trace, values):
                 trace[key].append(float(value))
         if abs(s[1]) > math.radians(45) or abs(roll) > math.radians(45):
@@ -139,6 +139,8 @@ def run_case(name, terrain="flat", speed=0.0, duration=6.0, mode="locked", push_
                    cruise_mean_abs_pitch_deg=float(np.mean(np.abs(table["pitch_deg"][cruise]))) if np.any(cruise) else None,
                    cruise_speed_error_rms_m_s=float(np.sqrt(np.mean(speed_error**2))) if len(speed_error) else None,
                    max_abs_roll_deg=float(np.max(np.abs(table["roll_deg"]))),
+                   heading_hold=heading_hold, max_abs_yaw_deg=float(np.max(np.abs(table["yaw_deg"]))),
+                   max_abs_lateral_m=float(np.max(np.abs(table["lateral_m"]))),
                    max_stroke_m=float(np.max(table["stroke_m"])),
                    road_vertical_accel_rms_m_s2=float(np.std(vibration)) if len(vibration) else None,
                    motor_stats=sim.stats(), seed=seed, noise=noise, randomize=randomize,

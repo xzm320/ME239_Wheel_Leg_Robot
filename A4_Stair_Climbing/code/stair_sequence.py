@@ -36,14 +36,40 @@ class StairSequence:
     existing simulators are never teleported by this constructor or step().
     Pause freezes reference progress while step() continues producing torques.
     """
-    def __init__(self, riser, tread, sim=None):
+    # (phase start, phase end, clock rate) inside the 40 s reference cycle. Rate 1 is the
+    # original timing; the fast schedules run the reference faster, most of all where the
+    # original cycle only waits for contact forces to settle.
+    SCHEDULES = {
+        'original': [(0, 40, 1.0)],
+        'fast_together': [(0, 5, 2.0), (5, 10, 1.5), (10, 15, 2.5), (15, 21, 1.5), (21, 30, 4.0),
+                          (30, 33, 1.5), (33, 37, 1.5), (37, 40, 3.0)],
+        'fast_sequential': [(0, 5, 2.0), (5, 10, 1.5), (10, 15, 2.5), (15, 21, 1.5), (21, 23, 3.0),
+                            (23, 29, 1.5), (29, 30, 3.0), (30, 33, 1.5), (33, 37, 1.5), (37, 40, 3.0)],
+    }
+
+    def __init__(self, riser, tread, sim=None, lift='sequential', yaw_hold=True, schedule='fast_sequential',
+                 top_landing=False, top_offset=None):
         if not any(np.allclose([riser,tread],pair,atol=1e-9,rtol=0) for pair in ((.15,.30),(.17,.28))):
             raise ValueError('Validated stair sizes are 150/300 mm and 170/280 mm.')
         expected_terrain=f'stairs_{round(riser*1000)}_{round(tread*1000)}'
         if sim is not None and sim.terrain != expected_terrain:
             raise ValueError('Controller dimensions do not match the simulation terrain.')
+        if lift not in ('sequential','together'):
+            raise ValueError("lift must be 'sequential' or 'together'")
         self.riser,self.tread=riser,tread
         self.sim=sim or V2Sim(terrain=expected_terrain)
+        self.lift=lift
+        self.sim.stair_lift_together=lift=='together'
+        self.yaw_hold=yaw_hold
+        self.schedule=self.SCHEDULES[schedule] if isinstance(schedule,str) else list(schedule)
+        self.yaw_gain,self.yaw_rate_gain,self.yaw_limit=3.0,0.5,2.0
+        # Rise onto a top landing: no next riser stops the first tyre that arrives up there, so a
+        # position hold on that tyre stands in for the missing riser while the other tyre lifts.
+        self.top_landing=top_landing
+        self.hold_gain,self.hold_damping=400.0,40.0   # N*m per m, N*m per m/s
+        self.top_offset=(0.06 if top_offset is None else top_offset) if top_landing else 0.0  # m past the nose
+        self.sim.stair_top_offset=self.top_offset
+        self.hold_angle=[None,None]
         if sim is None:
             initialize_stair_pose(self.sim,riser)
         # Resolve wheel/edge contact chatter without changing geometry or friction.
@@ -67,6 +93,18 @@ class StairSequence:
         self.smooth_support=True
         self.roll_gain=1.0
         self.gates=[(40*i+t,i,t) for i in range(3) for t in (15,23,32,37,40)]
+        self.yaw_ref=self.heading()
+
+    def heading(self):
+        """World yaw of the torso's long axis; valid upright or inverted."""
+        rotation=self.sim.data.xmat[self.sim.torso].reshape(3,3)
+        return float(np.arctan2(rotation[1,0],rotation[0,0]))
+
+    def rate(self, phase):
+        for start,end,value in self.schedule:
+            if start<=phase<end:
+                return value
+        return 1.0
 
     def pause(self):
         self.paused=True
@@ -87,7 +125,7 @@ class StairSequence:
     def step(self, obs):
         sim=self.sim
         if not self.paused and self.clock<120:
-            proposed=min(120,self.clock+sim.dt_ctrl)
+            proposed=min(120,self.clock+sim.dt_ctrl*self.rate(self.clock%40))
             if self.next_gate<len(self.gates):
                 gate,level,phase=self.gates[self.next_gate]
                 if proposed>=gate:
@@ -138,7 +176,7 @@ class StairSequence:
         if self.support_start<=phase<=self.support_end:
             torque=6.0
         wheel_torque=np.array([torque,torque])
-        if self.riser>.16:
+        if self.riser>.16 and self.lift=='sequential':
             if 15<=phase<23:
                 wheel_torque[:]=[4.0,8.0]
             elif 23<=phase<=min(30,self.support_end):
@@ -149,8 +187,42 @@ class StairSequence:
                 balance_torque=max(balance_torque,self.preload)
             support_weight=smooth(phase,self.support_start,.5)*(1-smooth(phase,self.support_end,.5))
             desired_support=np.full(2,6.0)
-            if self.riser>.16:
+            if self.riser>.16 and self.lift=='sequential':
                 asymmetry=smooth(phase,15,.5)-2*smooth(phase,23,.5)
                 desired_support+=np.array([-2.,2.])*asymmetry
             wheel_torque=(1-support_weight)*balance_torque+support_weight*desired_support
+        if self.top_landing and self.lift=='sequential' and phase<33:
+            # Virtual riser on a top landing. On a normal step the next riser stops each tyre that
+            # has come up; on a landing nothing does, so every tyre that is up (left from 23 s, right
+            # from 27.5 s of the cycle) gets stiff feedback on how far it has rolled since it
+            # arrived, on top of A4's own torque. The reference follows the planned 30-33 s shift.
+            # At 33 s both tyres are on the landing; the caller hands over to A3's hanging controller
+            # there (A4's own 33-37 s lowering relies on a riser to push against).
+            # Rolled distance uses sensors only: r*(encoder - body pitch - AO angle) (V2Sim.wip_state).
+            wrap=lambda a:(a+np.pi)%(2*np.pi)-np.pi
+            thb=sim.body_pitch(obs['imu_quat'])
+            shift=(self.tread-np.sqrt(sim.r**2-(sim.r-self.riser)**2))*smooth(phase,30,3)
+            wheel_torque=np.asarray(wheel_torque,float).copy()
+            for side,arrive in ((0,23.0),(1,27.5)):
+                if phase<arrive:
+                    continue
+                phi=sim.fb.passive(obs['joint_q'][2*side],obs['joint_q'][2*side+1])[2]
+                if self.hold_angle[side] is None:
+                    self.hold_angle[side]=(float(obs['wheel_q'][side]),thb,phi)
+                gamma0,thb0,phi0=self.hold_angle[side]
+                rolled=sim.r*((obs['wheel_q'][side]-gamma0)-wrap(thb-thb0)-wrap(phi-phi0))
+                speed=sim.r*(obs['wheel_qd'][side]+obs['imu_gyro'][1])
+                # the right tyre is still being placed past the nose (planner) when its hold starts
+                target=shift+(self.top_offset*smooth(phase,28,1.5) if side==1 else 0.0)
+                wheel_torque[side]=np.clip(wheel_torque[side]-self.hold_gain*(rolled-target)
+                                           -self.hold_damping*speed,-22,22)
+        if self.yaw_hold:
+            rotation=sim.data.xmat[sim.torso].reshape(3,3)
+            yaw_rate=float((rotation@obs['imu_gyro'])[2])
+            error=(self.heading()-self.yaw_ref+np.pi)%(2*np.pi)-np.pi
+            wheel_torque=np.asarray(wheel_torque,float).copy()
+            if phase<15 or phase>=30:
+                # Heading hold with differential wheel torque while both tyres are on a tread.
+                differential=float(np.clip(-self.yaw_gain*error-self.yaw_rate_gain*yaw_rate,-self.yaw_limit,self.yaw_limit))
+                wheel_torque=np.clip(wheel_torque+[-differential,differential],-22,22)
         return joints,wheel_torque,self.clock>=120

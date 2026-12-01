@@ -1,0 +1,71 @@
+{
+  "push10": {
+    "completed": {
+      "now": true,
+      "saved": true
+    },
+    "max_abs_pitch_deg": {
+      "now": 8.041409372335535,
+      "saved": 8.041409372328003
+    },
+    "cruise_speed_error_rms_m_s": {
+      "now": 0.5344407215859858,
+      "saved": 0.5344407215859653
+    },
+    "road_vertical_accel_rms_m_s2": {
+      "now": null,
+      "saved": null
+    },
+    "max_stroke_m": {
+      "now": 0.005114230172716228,
+      "saved": 0.005114230172716228
+    },
+    "wall_s": 4.5
+  },
+  "bumps5_locked": {
+    "completed": {
+      "now": true,
+      "saved": true
+    },
+    "max_abs_pitch_deg": {
+      "now": 11.69955983849744,
+      "saved": 34.834219662726056
+    },
+    "cruise_speed_error_rms_m_s": {
+      "now": 0.29859295387680307,
+      "saved": 0.787874335434214
+    },
+    "road_vertical_accel_rms_m_s2": {
+      "now": 11.532525540960084,
+      "saved": 11.255666536775747
+    },
+    "max_stroke_m": {
+      "now": 0.032071240442342,
+      "saved": 0.03937223902490189
+    },
+    "wall_s": 3.3
+  },
+  "bumps5_skyhook": {
+    "completed": {
+      "now": true,
+      "saved": true
+    },
+    "max_abs_pitch_deg": {
+      "now": 4.619847840105478,
+      "saved": 4.484394447347557
+    },
+    "cruise_speed_error_rms_m_s": {
+      "now": 0.03771136786538231,
+      "saved": 0.0481134508172978
+    },
+    "road_vertical_accel_rms_m_s2": {
+      "now": 1.3545772251425015,
+      "saved": 1.2976879123386438
+    },
+    "max_stroke_m": {
+      "now": 0.049564111550409656,
+      "saved": 0.05036146319487167
+    },
+    "wall_s": 3.8
+  }
+}

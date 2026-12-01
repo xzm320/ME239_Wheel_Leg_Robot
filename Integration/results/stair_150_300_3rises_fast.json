@@ -1,0 +1,50 @@
+{
+  "terrain": "150_300",
+  "start": "floor",
+  "levels": 3,
+  "lift": "sequential",
+  "yaw_hold": true,
+  "schedule": "fast_sequential",
+  "top_landing": false,
+  "landing_forward": 0.0,
+  "success": true,
+  "axle_z_m": 0.4498118101668194,
+  "target_z_m": 0.44999999999999996,
+  "failure": null,
+  "seconds_per_level": [
+    22.5,
+    22.5,
+    22.5
+  ],
+  "max_abs_yaw_deg": 3.2913035004833686,
+  "max_abs_pitch_dev_deg": 0.8459693274137193,
+  "max_abs_roll_deg": 0.4070156675495975,
+  "max_abs_body_y_m": 0.013360127505227238,
+  "actuator_peaks_Nm": [
+    10.201104080435968,
+    8.500272576750344,
+    10.203489580358507,
+    11.725462560596075,
+    14.791431198911832,
+    14.791228608265266
+  ],
+  "gate_waits_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "sim_s": 69.50000000118362,
+  "wall_s": 174.4
+}

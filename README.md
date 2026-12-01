@@ -494,6 +494,10 @@ python 00_Shared/v2sim.py --terrain bumps --pose stand             # 打开查�
 | 2026-11-28 | Windows 环境（Python 3.12 + CadQuery 2.8.0）装好；三个姿态的 CAD 都生成成功，无干涉 | |
 | 2026-11-28 | 文档合并成本文件和各部分 README；`geometry_check_v2.py` 和 CAD 移进 `00_Shared/`，环境脚本移到 `setup/`；已有的分析代码、出图脚本和简化模型代码移进 `_archive/`，由各部分重新搭建 | |
 | 2026-11-28 | 交付 MuJoCo 闭链模型（4 种地形）和 `v2sim.py`，验证 40 项通过。轮子转角改为向前滚为正（5.2 节）；起伏路面峰值定为 ±5 cm | |
+| 2026-11-30 | A2：直行（航向）控制移进 `controller.py`（`heading_differential`、`split_wheels`），`evaluate_a2.run_case` 新增 `heading_hold` 参数；新增 `road_tests.py` | 整合 |
+| 2026-11-30 | A4：`StairSequence` 新增 `schedule`（默认 `fast_sequential`，每级 40 → 22.5 s）、`yaw_hold`（默认开）、`top_landing`（上顶部平台时打开，33 s 交给 A3）；`planner.py` 支持 `stair_lift_together`、`stair_top_offset` | 整合 |
+| 2026-11-30 | A1：新增 `code/a1_analysis.py`、`code/motor_review.py`，约束图、工作空间与条件数图、电机复核表 | 整合 |
+| 2026-11-30 | 新增 `Integration/`：完整任务脚本 `mission.py`、`stair_trial.py`；150/300 完整任务跑通，170/280 卡在上平台 | 整合 |
 
 **资料来源**
 

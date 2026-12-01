@@ -1,0 +1,126 @@
+{
+  "lower": {
+    "success": {
+      "now": true,
+      "saved": "True"
+    },
+    "acceptance": {
+      "now": true,
+      "saved": "True"
+    },
+    "final_mode": {
+      "now": "hang",
+      "saved": "hang"
+    },
+    "capture_s": {
+      "now": null,
+      "saved": ""
+    },
+    "hip_peak_Nm": {
+      "now": 12.125148894319324,
+      "saved": "12.125148894319324"
+    },
+    "travel_m": {
+      "now": 1.1563489327108416,
+      "saved": "1.1563489327108416"
+    },
+    "hang_overshoot_deg": {
+      "now": 8.476366766576286,
+      "saved": "8.476366766576286"
+    },
+    "hang_settling_s": {
+      "now": 1.7059999999997943,
+      "saved": "1.7059999999997943"
+    },
+    "wall_s": 6.9
+  },
+  "drive": {
+    "success": {
+      "now": true,
+      "saved": "True"
+    },
+    "acceptance": {
+      "now": true,
+      "saved": "True"
+    },
+    "final_mode": {
+      "now": "hang",
+      "saved": "hang"
+    },
+    "capture_s": {
+      "now": null,
+      "saved": ""
+    },
+    "hip_peak_Nm": {
+      "now": 13.217705172962447,
+      "saved": "13.217705172962447"
+    },
+    "travel_m": {
+      "now": 15.030162767105246,
+      "saved": "15.030162767105246"
+    },
+    "steady_angle_deg": {
+      "now": 0.29648539563795084,
+      "saved": "0.29648539563795084"
+    },
+    "steady_speed_mean_m_s": {
+      "now": 1.0226897657501275,
+      "saved": "1.0226897657501275"
+    },
+    "wall_s": 19.0
+  },
+  "swing": {
+    "success": {
+      "now": true,
+      "saved": "True"
+    },
+    "acceptance": {
+      "now": true,
+      "saved": "True"
+    },
+    "final_mode": {
+      "now": "upright",
+      "saved": "upright"
+    },
+    "capture_s": {
+      "now": 1.0000000000000007,
+      "saved": "1.0000000000000007"
+    },
+    "hip_peak_Nm": {
+      "now": 17.388096716396294,
+      "saved": "17.388096716396294"
+    },
+    "travel_m": {
+      "now": 0.8650026456743538,
+      "saved": "0.8650026456743538"
+    },
+    "wall_s": 7.3
+  },
+  "cycle": {
+    "success": {
+      "now": true,
+      "saved": "True"
+    },
+    "acceptance": {
+      "now": true,
+      "saved": "True"
+    },
+    "final_mode": {
+      "now": "upright",
+      "saved": "upright"
+    },
+    "capture_s": {
+      "now": 1.0019999999994447,
+      "saved": "1.0019999999994447"
+    },
+    "hip_peak_Nm": {
+      "now": 13.609119269276666,
+      "saved": "13.609119269276666"
+    },
+    "travel_m": {
+      "now": 1.8102493964462416,
+      "saved": "1.8102493964462416"
+    },
+    "wall_s": 22.7
+  }
+}

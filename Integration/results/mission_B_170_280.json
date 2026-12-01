@@ -1,0 +1,248 @@
+{
+  "segment_B_stairs": {
+    "terrain": "stairs_170_280",
+    "levels_to_landing": 5,
+    "landing_height_m": 0.8500000000000001,
+    "stair_front_x_m": 0.9999999999999999,
+    "k0_axle_x_m": 0.7296298833080844,
+    "landing_end_x_m": 5.12,
+    "start_axle_x_m": -3.2703701166919155,
+    "handoff_odometry_x_m": 0.7012065019798892,
+    "handoff_true_axle_x_m": 0.708105693271611,
+    "axle_height_after_climb_m": 0.681288072945069,
+    "reached_landing": false,
+    "success": false,
+    "failure": "A4: contact gate timeout at level 5, phase 32",
+    "final_mode": "hang",
+    "final_axle": [
+      1.803318507339331,
+      0.681288072945069
+    ],
+    "final_body_upright": false,
+    "sim_time_s": 144.79400000370327,
+    "wall_s": 334.7,
+    "events": [
+      {
+        "t": 0.0,
+        "phase": "B1_upright_approach",
+        "axle_x": -3.270370117047469,
+        "axle_z": -1.3403272935974542e-10,
+        "body_y": 0.0,
+        "controller": "A3 UPRIGHT + A2 balance_ctrl"
+      },
+      {
+        "t": 6.7700000000005955,
+        "phase": "B2_lower_to_hang",
+        "axle_x": -1.2910037736672888,
+        "axle_z": -0.00019569693956938972,
+        "body_y": -3.4670044475832795e-17,
+        "controller": "A3 RETRACT/LOWER"
+      },
+      {
+        "t": 9.2740000000003,
+        "phase": "B3_hang_drive_to_stair",
+        "axle_x": -1.0824288012213374,
+        "axle_z": -0.00019802493187270898,
+        "body_y": -5.488797841039251e-16,
+        "controller": "A3 HANG hang_drive_ctrl"
+      },
+      {
+        "t": 15.791999999996687,
+        "phase": "B4_climb_1_to_3",
+        "axle_x": 0.708105693271611,
+        "axle_z": -0.00019579161218458152,
+        "body_y": -7.703170674651533e-07,
+        "controller": "A4 StairSequence"
+      },
+      {
+        "t": 84.29200000169482,
+        "phase": "B4_rises_done",
+        "axle_x": 1.5695623232441847,
+        "axle_z": 0.5098110152454152,
+        "body_y": 0.0002673457147409724,
+        "rises": 3,
+        "gate_events": [
+          {
+            "t": 23.623999999978434,
+            "level": 1,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 28.28999999996756,
+            "level": 1,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 33.95600000002384,
+            "level": 1,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 37.29000000013452,
+            "level": 1,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 38.290000000167716,
+            "level": 1,
+            "phase": 40,
+            "wait": 0.0
+          },
+          {
+            "t": 46.12400000042778,
+            "level": 2,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 50.79000000058267,
+            "level": 2,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 56.456000000770764,
+            "level": 2,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 59.79000000088144,
+            "level": 2,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 60.79000000091464,
+            "level": 2,
+            "phase": 40,
+            "wait": 0.0
+          },
+          {
+            "t": 68.6240000011747,
+            "level": 3,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 73.29000000132959,
+            "level": 3,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 78.95600000151768,
+            "level": 3,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 82.29000000162836,
+            "level": 3,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 83.29000000166155,
+            "level": 3,
+            "phase": 40,
+            "wait": 0.0
+          }
+        ]
+      },
+      {
+        "t": 84.29200000169482,
+        "phase": "B4_climb_4_to_4",
+        "axle_x": 1.5695623232441847,
+        "axle_z": 0.5098110152454152,
+        "body_y": 0.0002673457147409724,
+        "controller": "A4 StairSequence"
+      },
+      {
+        "t": 107.79200000247494,
+        "phase": "B4_rises_done",
+        "axle_x": 1.849562378752359,
+        "axle_z": 0.6798110169006708,
+        "body_y": 0.00037003290315157144,
+        "rises": 4,
+        "gate_events": [
+          {
+            "t": 92.12400000195481,
+            "level": 4,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 96.79000000210971,
+            "level": 4,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 102.4560000022978,
+            "level": 4,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 105.79000000240848,
+            "level": 4,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 106.79000000244167,
+            "level": 4,
+            "phase": 40,
+            "wait": 0.0
+          }
+        ]
+      },
+      {
+        "t": 107.79200000247494,
+        "phase": "B4_climb_5_to_5",
+        "axle_x": 1.849562378752359,
+        "axle_z": 0.6798110169006708,
+        "body_y": 0.00037003290315157144,
+        "controller": "A4 StairSequence"
+      },
+      {
+        "t": 144.79400000370327,
+        "phase": "B_end",
+        "axle_x": 1.803318507339331,
+        "axle_z": 0.681288072945069,
+        "body_y": 0.04746236267208796
+      }
+    ],
+    "phase_peak_torques_Nm": {
+      "B1_upright_approach": {
+        "hips": 7.148182069357459,
+        "wheels": 1.729912984301417
+      },
+      "B2_lower_to_hang": {
+        "hips": 12.146489766808426,
+        "wheels": 4.537099481064511
+      },
+      "B3_hang_drive_to_stair": {
+        "hips": 12.60696504342569,
+        "wheels": 1.9291660624165117
+      },
+      "B4_climb_1_to_3": {
+        "hips": 10.316309793268024,
+        "wheels": 14.61480723763163
+      },
+      "B4_climb_4_to_4": {
+        "hips": 9.772399787213608,
+        "wheels": 14.614491984016086
+      },
+      "B4_climb_5_to_5": {
+        "hips": 12.825455581911584,
+        "wheels": 14.626989311591888
+      }
+    }
+  }
+}

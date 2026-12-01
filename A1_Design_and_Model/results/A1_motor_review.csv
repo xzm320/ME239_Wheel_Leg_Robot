@@ -1,0 +1,10 @@
+task,source,hip_peak_Nm,hip_rms_Nm,wheel_peak_Nm,wheel_rms_Nm,wheel_rpm,wheel_envelope_Nm_at_speed,hip_peak_ok,hip_rms_ok,wheel_peak_ok,wheel_rms_ok
+"Stand, 10 N*s push",A2 push10,9.42,6.5,7.03,1.04,0,22.0,True,True,True,True
+Flat 0 -> 5 m/s -> stop,A2 speed5,8.79,6.59,2.87,0.95,159,20.54,True,True,True,True
+Flat 0 -> 10 m/s,A2 speed10,8.79,7.0,2.89,1.41,318,12.58,True,True,True,True
+"Rough road 5 m/s, skyhook",A2 bumps5_skyhook,12.51,7.12,2.48,1.21,159,20.54,True,True,True,True
+Retract + lower to hang,A3 lower,12.13,9.13,4.56,1.05,21,22.0,True,True,True,True
+Hanging drive 1 m/s,A3 drive,13.22,9.29,1.82,0.77,38,22.0,True,True,True,True
+Swing-up (1 s trajectory) + catch,A3 swing,17.39,8.65,5.45,1.5,27,22.0,True,True,True,True
+Stairs 170_280 (3 rises),A4 validated_170_280,9.83,6.47,14.63,5.34,3,22.0,True,True,True,True
+Stairs 150_300 (3 rises),A4 validated_150_300,10.23,6.28,14.75,5.13,3,22.0,True,True,True,True
