@@ -1,0 +1,70 @@
+[2026-11-30 12:05:13.34] start
+== environment
+python 3.12.4 Windows-11-10.0.26200-SP0
+mujoco          4.0.1
+numpy           2.5.5
+scipy           1.18.1
+matplotlib      3.11.2
+osqp            MISSING (ModuleNotFoundError: No module named 'osqp')
+imageio         2.38.2
+imageio_ffmpeg  0.8.2
+PIL             13.0.0
+== A2 unit tests
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 1.390s
+
+OK
+== A3 unit tests
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.096s
+
+OK
+== A4 unit tests
+E
+======================================================================
+ERROR: test_contact_sequence (unittest.loader._FailedTest.test_contact_sequence)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_contact_sequence
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\A4_Stair_Climbing\code\test_contact_sequence.py", line 5, in <module>
+    from stair_sequence import StairSequence,V2Sim,initialize_stair_pose
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\A4_Stair_Climbing\code\stair_sequence.py", line 9, in <module>
+    from contact_qp import solve
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\A4_Stair_Climbing\code\contact_qp.py", line 7, in <module>
+    import osqp
+ModuleNotFoundError: No module named 'osqp'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+== A2 re-run
+A2 push10 {"completed": {"now": true, "saved": true}, "max_abs_pitch_deg": {"now": 8.041409372335535, "saved": 8.041409372328003}, "cruise_speed_error_rms_m_s": {"now": 0.5344407215859858, "saved": 0.5344407215859653}, "road_vertical_accel_rms_m_s2": {"now": null, "saved": null}, "max_stroke_m": {"now": 0.005114230172716228, "saved": 0.005114230172716228}, "wall_s": 4.5}
+A2 bumps5_locked {"completed": {"now": true, "saved": true}, "max_abs_pitch_deg": {"now": 11.69955983849744, "saved": 34.834219662726056}, "cruise_speed_error_rms_m_s": {"now": 0.29859295387680307, "saved": 0.787874335434214}, "road_vertical_accel_rms_m_s2": {"now": 11.532525540960084, "saved": 11.255666536775747}, "max_stroke_m": {"now": 0.032071240442342, "saved": 0.03937223902490189}, "wall_s": 3.3}
+A2 bumps5_skyhook {"completed": {"now": true, "saved": true}, "max_abs_pitch_deg": {"now": 4.619847840105478, "saved": 4.484394447347557}, "cruise_speed_error_rms_m_s": {"now": 0.03771136786538231, "saved": 0.0481134508172978}, "road_vertical_accel_rms_m_s2": {"now": 1.3545772251425015, "saved": 1.2976879123386438}, "max_stroke_m": {"now": 0.049564111550409656, "saved": 0.05036146319487167}, "wall_s": 3.8}
+== A3 re-run
+A3 lower {"success": {"now": true, "saved": "True"}, "acceptance": {"now": true, "saved": "True"}, "final_mode": {"now": "hang", "saved": "hang"}, "capture_s": {"now": null, "saved": ""}, "hip_peak_Nm": {"now": 12.125148894319324, "saved": "12.125148894319324"}, "travel_m": {"now": 1.1563489327108416, "saved": "1.1563489327108416"}, "hang_overshoot_deg": {"now": 8.476366766576286, "saved": "8.476366766576286"}, "hang_settling_s": {"now": 1.7059999999997943, "saved": "1.7059999999997943"}, "wall_s": 6.9}
+A3 drive {"success": {"now": true, "saved": "True"}, "acceptance": {"now": true, "saved": "True"}, "final_mode": {"now": "hang", "saved": "hang"}, "capture_s": {"now": null, "saved": ""}, "hip_peak_Nm": {"now": 13.217705172962447, "saved": "13.217705172962447"}, "travel_m": {"now": 15.030162767105246, "saved": "15.030162767105246"}, "steady_angle_deg": {"now": 0.29648539563795084, "saved": "0.29648539563795084"}, "steady_speed_mean_m_s": {"now": 1.0226897657501275, "saved": "1.0226897657501275"}, "wall_s": 19.0}
+A3 swing {"success": {"now": true, "saved": "True"}, "acceptance": {"now": true, "saved": "True"}, "final_mode": {"now": "upright", "saved": "upright"}, "capture_s": {"now": 1.0000000000000007, "saved": "1.0000000000000007"}, "hip_peak_Nm": {"now": 17.388096716396294, "saved": "17.388096716396294"}, "travel_m": {"now": 0.8650026456743538, "saved": "0.8650026456743538"}, "wall_s": 7.3}
+A3 cycle {"success": {"now": true, "saved": "True"}, "acceptance": {"now": true, "saved": "True"}, "final_mode": {"now": "upright", "saved": "upright"}, "capture_s": {"now": 1.0019999999994447, "saved": "1.0019999999994447"}, "hip_peak_Nm": {"now": 13.609119269276666, "saved": "13.609119269276666"}, "travel_m": {"now": 1.8102493964462416, "saved": "1.8102493964462416"}, "wall_s": 22.7}
+== A4 re-run 170_280
+Traceback (most recent call last):
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\Integration\reproduce.py", line 110, in <module>
+    main()
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\Integration\reproduce.py", line 104, in main
+    rows = {'a2': a2, 'a3': a3}[args.part]() if args.part != 'a4' else a4(args.terrain)
+                                                                       ^^^^^^^^^^^^^^^^
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\Integration\reproduce.py", line 62, in a4
+    from stair_sequence import StairSequence, V2Sim, initialize_stair_pose
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\A4_Stair_Climbing\code\stair_sequence.py", line 9, in <module>
+    from contact_qp import solve
+  File "D:\xzm\ME239_Robotic_Locomotion\project3\V2_DualMode\A4_Stair_Climbing\code\contact_qp.py", line 7, in <module>
+    import osqp
+ModuleNotFoundError: No module named 'osqp'
+[2026-11-30 12:06:33.23] done

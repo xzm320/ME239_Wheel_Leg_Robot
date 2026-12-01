@@ -1,0 +1,327 @@
+{
+  "segment_B_stairs": {
+    "terrain": "stairs_150_300",
+    "levels_to_landing": 5,
+    "landing_height_m": 0.75,
+    "stair_front_x_m": 0.9999999999999999,
+    "k0_axle_x_m": 0.7401923788646683,
+    "landing_end_x_m": 5.2,
+    "start_axle_x_m": -3.259807621135332,
+    "handoff_odometry_x_m": 0.7118587353689709,
+    "handoff_true_axle_x_m": 0.7189084714438801,
+    "axle_height_after_climb_m": 0.7498282708541952,
+    "reached_landing": true,
+    "swing_events": [
+      {
+        "t": 143.99800000359159,
+        "source": "hang",
+        "target": "prepare_swing"
+      },
+      {
+        "t": 145.49800000359875,
+        "source": "prepare_swing",
+        "target": "swing"
+      },
+      {
+        "t": 146.49800000360352,
+        "source": "swing",
+        "target": "catch"
+      },
+      {
+        "t": 148.49800000361307,
+        "source": "catch",
+        "target": "extend"
+      },
+      {
+        "t": 149.99800000362023,
+        "source": "extend",
+        "target": "upright"
+      }
+    ],
+    "success": true,
+    "failure": null,
+    "final_mode": "upright",
+    "final_axle": [
+      4.18682887592832,
+      0.7498047957068124
+    ],
+    "final_body_upright": true,
+    "sim_time_s": 156.0000000036489,
+    "wall_s": 345.6,
+    "events": [
+      {
+        "t": 0.0,
+        "phase": "B1_upright_approach",
+        "axle_x": -3.2598076214908853,
+        "axle_z": -1.3403272935974542e-10,
+        "body_y": 0.0,
+        "controller": "A3 UPRIGHT + A2 balance_ctrl"
+      },
+      {
+        "t": 6.7700000000005955,
+        "phase": "B2_lower_to_hang",
+        "axle_x": -1.2804412781107342,
+        "axle_z": -0.00019569693956905665,
+        "body_y": 6.623138264180473e-16,
+        "controller": "A3 RETRACT/LOWER"
+      },
+      {
+        "t": 9.2740000000003,
+        "phase": "B3_hang_drive_to_stair",
+        "axle_x": -1.0729656568159938,
+        "axle_z": -0.00019804259845407346,
+        "body_y": 5.380553691739538e-17,
+        "controller": "A3 HANG hang_drive_ctrl"
+      },
+      {
+        "t": 15.797999999996684,
+        "phase": "B4_climb_1_to_3",
+        "axle_x": 0.7189084714438801,
+        "axle_z": -0.00019577790041963583,
+        "body_y": -2.8800658128299926e-06,
+        "controller": "A4 StairSequence"
+      },
+      {
+        "t": 84.29800000169503,
+        "phase": "B4_rises_done",
+        "axle_x": 1.6401093767795554,
+        "axle_z": 0.449811806739231,
+        "body_y": -0.011512565057752527,
+        "rises": 3,
+        "gate_events": [
+          {
+            "t": 23.62999999997843,
+            "level": 1,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 28.295999999967556,
+            "level": 1,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 33.962000000024055,
+            "level": 1,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 37.29600000013473,
+            "level": 1,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 38.29600000016793,
+            "level": 1,
+            "phase": 40,
+            "wait": 0.0
+          },
+          {
+            "t": 46.13000000042799,
+            "level": 2,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 50.796000000582886,
+            "level": 2,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 56.46200000077098,
+            "level": 2,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 59.796000000881655,
+            "level": 2,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 60.79600000091485,
+            "level": 2,
+            "phase": 40,
+            "wait": 0.0
+          },
+          {
+            "t": 68.6300000011749,
+            "level": 3,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 73.2960000013298,
+            "level": 3,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 78.9620000015179,
+            "level": 3,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 82.29600000162857,
+            "level": 3,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 83.29600000166177,
+            "level": 3,
+            "phase": 40,
+            "wait": 0.0
+          }
+        ]
+      },
+      {
+        "t": 84.29800000169503,
+        "phase": "B4_climb_4_to_4",
+        "axle_x": 1.6401093767795554,
+        "axle_z": 0.449811806739231,
+        "body_y": -0.011512565057752527,
+        "controller": "A4 StairSequence"
+      },
+      {
+        "t": 107.79800000247515,
+        "phase": "B4_rises_done",
+        "axle_x": 1.940109541173087,
+        "axle_z": 0.5998118023116679,
+        "body_y": -0.01545343520107344,
+        "rises": 4,
+        "gate_events": [
+          {
+            "t": 92.13000000195503,
+            "level": 4,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 96.79600000210992,
+            "level": 4,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 102.46200000229801,
+            "level": 4,
+            "phase": 32,
+            "wait": 0.0
+          },
+          {
+            "t": 105.79600000240869,
+            "level": 4,
+            "phase": 37,
+            "wait": 0.0
+          },
+          {
+            "t": 106.79600000244189,
+            "level": 4,
+            "phase": 40,
+            "wait": 0.0
+          }
+        ]
+      },
+      {
+        "t": 107.79800000247515,
+        "phase": "B4_climb_5_to_5",
+        "axle_x": 1.940109541173087,
+        "axle_z": 0.5998118023116679,
+        "body_y": -0.01545343520107344,
+        "controller": "A4 StairSequence"
+      },
+      {
+        "t": 140.99800000357726,
+        "phase": "B4_rises_done",
+        "axle_x": 2.2444980304532582,
+        "axle_z": 0.7498282708541952,
+        "body_y": -0.023741705911097637,
+        "rises": 5,
+        "gate_events": [
+          {
+            "t": 122.79600000297303,
+            "level": 5,
+            "phase": 15,
+            "wait": 0.0
+          },
+          {
+            "t": 130.79800000323866,
+            "level": 5,
+            "phase": 23,
+            "wait": 0.0
+          },
+          {
+            "t": 139.79800000353742,
+            "level": 5,
+            "phase": 32,
+            "wait": 0.0
+          }
+        ]
+      },
+      {
+        "t": 140.99800000357726,
+        "phase": "B5_swing_up",
+        "axle_x": 2.2444980304532582,
+        "axle_z": 0.7498282708541952,
+        "body_y": -0.023741705911097637,
+        "controller": "A3 HANG -> PREPARE/SWING/CATCH/EXTEND"
+      },
+      {
+        "t": 150.00000000362024,
+        "phase": "B6_upright_drive_away",
+        "axle_x": 3.2214647231228852,
+        "axle_z": 0.7498049942711797,
+        "body_y": -0.023767816231822447,
+        "controller": "A3 UPRIGHT + A2 balance_ctrl"
+      },
+      {
+        "t": 156.0000000036489,
+        "phase": "B_end",
+        "axle_x": 4.18682887592832,
+        "axle_z": 0.7498047957068124,
+        "body_y": -0.0237691368908562
+      }
+    ],
+    "phase_peak_torques_Nm": {
+      "B1_upright_approach": {
+        "hips": 7.148182069360248,
+        "wheels": 1.72991298429721
+      },
+      "B2_lower_to_hang": {
+        "hips": 12.181789528630992,
+        "wheels": 4.523168986257405
+      },
+      "B3_hang_drive_to_stair": {
+        "hips": 12.775293920255246,
+        "wheels": 1.9763370465092023
+      },
+      "B4_climb_1_to_3": {
+        "hips": 11.463220379523506,
+        "wheels": 14.798372020825385
+      },
+      "B4_climb_4_to_4": {
+        "hips": 10.196360954579248,
+        "wheels": 14.787014620365433
+      },
+      "B4_climb_5_to_5": {
+        "hips": 10.942479314305011,
+        "wheels": 14.751524014790876
+      },
+      "B5_swing_up": {
+        "hips": 13.607598960634727,
+        "wheels": 5.472975393906574
+      },
+      "B6_upright_drive_away": {
+        "hips": 7.092800772623212,
+        "wheels": 1.658839897970176
+      }
+    }
+  }
+}

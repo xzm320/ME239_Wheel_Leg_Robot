@@ -46,6 +46,26 @@ class BalanceController:
         return float(np.clip(torque_ff - gain @ (state - reference), -self.torque_limit, self.torque_limit))
 
 
+def heading_differential(sim, obs, yaw_ref=0.0, k_yaw=10.0, k_rate=3.0, limit=6.0):
+    """Straight-line (heading) hold: differential wheel torque, tau_R - tau_L.
+
+    Uses the IMU only: yaw from the torso's y axis (valid upright or inverted) and the
+    world-vertical component of the body rate. tau_R > tau_L turns left (yaw increases).
+    """
+    yaw = sim.body_yaw(obs["imu_quat"])
+    error = (yaw - yaw_ref + math.pi) % (2 * math.pi) - math.pi
+    q = np.asarray(obs["imu_quat"], float) / np.linalg.norm(obs["imu_quat"])
+    w, x, y, z = q
+    world_z_row = np.array([2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)])
+    yaw_rate = float(world_z_row @ np.asarray(obs["imu_gyro"], float))
+    return float(np.clip(-(k_yaw * error + k_rate * yaw_rate), -limit, limit))
+
+
+def split_wheels(total, differential):
+    """Total wheel torque and heading differential -> [tau_L, tau_R]."""
+    return [total / 2 - differential / 2, total / 2 + differential / 2]
+
+
 class CascadePID:
     """Speed PI to pitch reference, with pitch PD and acceleration feedforward."""
 

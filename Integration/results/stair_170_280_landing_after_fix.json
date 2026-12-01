@@ -1,0 +1,34 @@
+{
+  "terrain": "170_280",
+  "start": "landing",
+  "levels": 1,
+  "lift": "sequential",
+  "yaw_hold": true,
+  "schedule": "original",
+  "top_landing": true,
+  "landing_forward": 0.0,
+  "success": false,
+  "axle_z_m": 0.6782543517894488,
+  "target_z_m": 0.8500000000000001,
+  "failure": "contact gate timeout at level 5, phase 32",
+  "seconds_per_level": [],
+  "max_abs_yaw_deg": 14.079188473113396,
+  "max_abs_pitch_dev_deg": 58.46453410228458,
+  "max_abs_roll_deg": 10.47852308900244,
+  "max_abs_body_y_m": 0.06619548475052425,
+  "actuator_peaks_Nm": [
+    9.818236937669047,
+    12.590101860648822,
+    10.589194024484565,
+    9.008972983855173,
+    14.626878598384602,
+    14.626878598384602
+  ],
+  "gate_waits_s": [
+    0.0,
+    0.0
+  ],
+  "a3_handover": null,
+  "sim_s": 37.00200000010481,
+  "wall_s": 91.3
+}

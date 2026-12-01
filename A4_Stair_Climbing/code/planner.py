@@ -30,9 +30,14 @@ def reference(sim, elapsed, riser, tread):
     hip += smooth(local_time, getattr(sim,'support_lower_start',8), getattr(sim,'support_lower_duration',2))*(hip_supported-hip_forward)
     wheel_positions = []
     for side in range(2):
-        fraction = smooth(local_time, 15+8*side, 6)
+        # 'together': both wheels follow the same lift profile (body is the only support meanwhile)
+        lift_start = 15 if getattr(sim, 'stair_lift_together', False) else 15+8*side
+        fraction = smooth(local_time, lift_start, 6)
         angle = (1-fraction)*np.arctan2(radius-riser, -nose_distance)+fraction*np.pi/2
         wheel = np.array([radius*np.cos(angle), riser+radius*np.sin(angle)])
+        # Top landing: finish each lift a little past the nose so the tyre stands on the flat,
+        # not on the edge (on 170/280 the normal end point is only 1 cm past the nose).
+        wheel[0] += getattr(sim, 'stair_top_offset', 0.0)*smooth(local_time, lift_start+5, 1.5)
         wheel += smooth(local_time, 30, 3)*(np.array([tread-nose_distance, riser+radius])-np.array([radius*np.cos(np.pi/2), riser+radius*np.sin(np.pi/2)]))
         wheel_positions.append(wheel)
     hip_final = np.array([tread-nose_distance, riser+radius-parameters['d_hang']])
